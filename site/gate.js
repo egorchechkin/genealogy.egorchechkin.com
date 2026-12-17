@@ -69,8 +69,8 @@ function moths(node,alive){if(RM||!node)return;const iv=setInterval(()=>{const s
    gsap.to(e,{opacity:0,duration:.9,delay:1+Math.random()*1.2,onComplete:()=>e.remove()});}},110);}
 (function(){const el=quote.querySelector('p');el.innerHTML=el.textContent.split(' ').map(w=>`<span${/^воспоминани/i.test(w)?' class="gw"':''}>${w}</span>`).join(' ');
  const gw=el.querySelector('.gw');moths(gw,()=>QG.gone?-1:(getComputedStyle(gw).opacity>.6?1:0));
- gsap.to(el.children,{opacity:1,y:0,filter:'blur(0px)',duration:1.1,ease:'power2.out',stagger:.075,delay:.6});
- gsap.to(quote.querySelector('cite'),{opacity:1,duration:1.4,delay:.6+el.children.length*.075+.3});})();
+ (window.__boot||Promise.resolve()).then(()=>{gsap.to(el.children,{opacity:1,y:0,filter:'blur(0px)',duration:1.1,ease:'power2.out',stagger:.075,delay:.5});
+ gsap.to(quote.querySelector('cite'),{opacity:1,duration:1.4,delay:.5+el.children.length*.075+.3});});})();
 const QG={v:0,s:.04,h:0,done:false,gone:false};
 function sparks(){const n=54;for(let i=0;i<n;i++){const e=document.createElement('i');e.className='spk';stage.appendChild(e);const a=Math.random()*6.283,r=90+Math.random()*Math.min(W,H)*.42,sz=1.5+Math.random()*3;
   gsap.set(e,{x:W/2,y:H/2,width:sz,height:sz,opacity:1});
@@ -93,7 +93,7 @@ function quoteOut(){if(QG.done)return;QG.done=true;const gw=quote.querySelector(
   .to(QG,{s:4.2,duration:.28,ease:'power2.out'}).add(sparks,'-=.12').to(QG,{s:1,duration:1.1,ease:'elastic.out(1,.5)'}).to(QG,{h:1,duration:1.2},'-=.5');}
 moths(document.querySelector('#pick .hw'),()=>+pick.style.opacity>.5?1:0);
 moths(document.querySelector('#ghint .hw'),()=>QG.h>.6&&+ghint.style.opacity>.5?1:0);
-{const t0=performance.now(),minT=(.6+quote.querySelector('p').children.length*.075+9)*1000;const go=()=>setTimeout(quoteOut,Math.max(0,minT-(performance.now()-t0)));if(document.readyState==='complete')go();else addEventListener('load',go);}
+{const t0=performance.now(),minT=(.6+quote.querySelector('p').children.length*.075+9)*1000;(window.__boot||Promise.resolve()).then(()=>setTimeout(quoteOut,minT));}
 try{history.scrollRestoration='manual';}catch(e){}
 document.getElementById('restart').addEventListener('click',()=>{scrollTo(0,0);location.reload();});
 /* smooth wheel, normal direction */

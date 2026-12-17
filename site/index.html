@@ -517,25 +517,41 @@ html.hudon #top span{opacity:0;transition:opacity .4s}
 #memo .mc.r.f{scale:-1 -1}
 @media (max-width:760px){#memo .mc{width:118vw}#memo .mc.l{left:-30vw}#memo .mc.r{right:-30vw}#memo .mc.f{width:108vw}}
 #memo .mm{position:absolute;left:50%;top:50%;width:min(620px,84vw);transform:translate(-50%,-50%);text-align:center;opacity:0}
-#memo .sp{position:relative;width:12px;height:12px;margin:0 auto 34px}
-#memo .sp i{position:absolute;inset:0;border-radius:50%;background:var(--gold3);box-shadow:0 0 14px 6px rgba(var(--gold-rgb),.95),0 0 60px 24px rgba(var(--gold-rgb),.45);animation:memoPulse 2.4s ease-in-out infinite}
-#memo .sp b{position:absolute;left:5px;top:5px;width:2px;height:2px;border-radius:50%;background:var(--gold2);box-shadow:0 0 6px 2px rgba(var(--gold-rgb),.8);opacity:0;animation:memoSpark 3.2s linear infinite}
-#memo .sp b:nth-of-type(1){--x:-22px;animation-delay:-.2s}#memo .sp b:nth-of-type(2){--x:16px;animation-delay:-.6s}#memo .sp b:nth-of-type(3){--x:-8px;animation-delay:-1s}
-#memo .sp b:nth-of-type(4){--x:28px;animation-delay:-1.4s}#memo .sp b:nth-of-type(5){--x:-30px;animation-delay:-1.8s}#memo .sp b:nth-of-type(6){--x:6px;animation-delay:-2.2s}
-#memo .sp b:nth-of-type(7){--x:-14px;animation-delay:-2.6s}#memo .sp b:nth-of-type(8){--x:22px;animation-delay:-3s}#memo .sp b:nth-of-type(9){--x:-4px;animation-delay:-1.2s}
+:is(#memo,#boot) .sp{position:relative;width:12px;height:12px;margin:0 auto 34px}
+:is(#memo,#boot) .sp i{position:absolute;inset:0;border-radius:50%;background:var(--gold3);box-shadow:0 0 14px 6px rgba(var(--gold-rgb),.95),0 0 60px 24px rgba(var(--gold-rgb),.45);animation:memoPulse 2.4s ease-in-out infinite}
+:is(#memo,#boot) .sp b{position:absolute;left:5px;top:5px;width:2px;height:2px;border-radius:50%;background:var(--gold2);box-shadow:0 0 6px 2px rgba(var(--gold-rgb),.8);opacity:0;animation:memoSpark 3.2s linear infinite}
+:is(#memo,#boot) .sp b:nth-of-type(1){--x:-22px;animation-delay:-.2s}:is(#memo,#boot) .sp b:nth-of-type(2){--x:16px;animation-delay:-.6s}:is(#memo,#boot) .sp b:nth-of-type(3){--x:-8px;animation-delay:-1s}
+:is(#memo,#boot) .sp b:nth-of-type(4){--x:28px;animation-delay:-1.4s}:is(#memo,#boot) .sp b:nth-of-type(5){--x:-30px;animation-delay:-1.8s}:is(#memo,#boot) .sp b:nth-of-type(6){--x:6px;animation-delay:-2.2s}
+:is(#memo,#boot) .sp b:nth-of-type(7){--x:-14px;animation-delay:-2.6s}:is(#memo,#boot) .sp b:nth-of-type(8){--x:22px;animation-delay:-3s}:is(#memo,#boot) .sp b:nth-of-type(9){--x:-4px;animation-delay:-1.2s}
 @keyframes memoPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.8}}
 @keyframes memoSpark{0%{opacity:0;transform:translate(0,0)}15%{opacity:1}100%{opacity:0;transform:translate(var(--x),-70px)}}
 #memo .mq{margin:0;font:italic 300 clamp(21px,2.3vw,30px)/1.4 'Praho Pro','Spectral',Georgia,serif;color:var(--bone);text-wrap:balance}
 #memo .ms{display:block;margin-top:18px;font:500 11px var(--text);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
 #memo .ms:empty,#memo .mq:empty{display:none}
-@media (prefers-reduced-motion:reduce){#memo .sp i,#memo .sp b{animation:none}}
+@media (prefers-reduced-motion:reduce){:is(#memo,#boot) .sp i,:is(#memo,#boot) .sp b{animation:none}}
 .zz,.zz *,.zz ::before,.zz ::after{animation-play-state:paused!important}
 #gate.zz .stage,#ymap.zz .stage{visibility:hidden}
 #top{mix-blend-mode:normal!important}
 
+/* ---- boot: the memory spark on black until the entry is ready ---- */
+#boot{position:fixed;inset:0;z-index:90;background:#0b0b0c;display:flex;align-items:center;justify-content:center;transition:opacity 1s ease,visibility 0s linear 1s}
+#boot .sp{margin:0;transition:transform 1s ease}
+#boot.off{opacity:0;visibility:hidden}
+#boot.off .sp{transform:scale(.6)}
 </style>
 </head>
 <body class="locked">
+<div id="boot" aria-hidden="true"><div class="sp"><i></i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div></div>
+<script>/* hold the spark until fonts and the entry's own pictures are in, at least 1.6 s, at most 6.5 s after the scripts have run */
+window.__boot=new Promise(function(res){var t0=Date.now(),fin=false;
+ function done(){if(fin)return;fin=true;var b=document.getElementById('boot');if(b){b.classList.add('off');setTimeout(function(){b.remove();},1200);}res();}
+ function go(){var w=[];if(document.fonts&&document.fonts.ready)w.push(document.fonts.ready);
+  [].forEach.call(document.querySelectorAll('#gate img:not([loading=lazy])'),function(im){w.push(im.complete?Promise.resolve():new Promise(function(r){im.addEventListener('load',r);im.addEventListener('error',r);}));});
+  Promise.all(w).then(function(){setTimeout(done,Math.max(0,1600-(Date.now()-t0)));});
+  setTimeout(done,6500);}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();});
+</script>
+
 <div id="bar"></div>
 <div id="top"><button id="restart" type="button">↺ Начало</button><b>Родословная</b><span>Прототип · вход</span></div>
 <div id="fonts"><span>Шрифт</span><button type="button" data-f="4">Сахаров</button><button type="button" data-f="1">Noto Serif</button><button type="button" data-f="2">Spectral</button><button type="button" data-f="3">Inter Tight</button></div>
