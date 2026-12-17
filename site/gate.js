@@ -101,7 +101,7 @@ const SW={t:0,c:0,on:false,last:-1};window.__swStop=()=>{SW.on=false;SW.t=SW.c=s
 function swStep(){SW.c+=(SW.t-SW.c)*.085; if(Math.abs(SW.t-SW.c)<.4){SW.c=SW.t;SW.on=false;} SW.last=Math.round(SW.c); scrollTo(0,SW.last); if(SW.on) requestAnimationFrame(swStep);}
 addEventListener('wheel',e=>{if(e.ctrlKey||RM)return; if(e.target.closest&&e.target.closest('#lb,#ycard,.sidep'))return; e.preventDefault();
  if(!SW.on){SW.c=SW.t=scrollY;} const max=document.documentElement.scrollHeight-innerHeight;
- SW.t=Math.max(0,Math.min(max,SW.t+e.deltaY*(e.deltaMode===1?32:e.deltaMode===2?innerHeight:1)));
+ SW.t=Math.max(0,Math.min(max,SW.t+e.deltaY/1.5*(e.deltaMode===1?32:e.deltaMode===2?innerHeight:1)));
  if(!SW.on){SW.on=true;requestAnimationFrame(swStep);}},{passive:false});
 addEventListener('scroll',()=>{if(SW.on&&Math.abs(scrollY-SW.last)>3){SW.on=false;}},{passive:true});
 const gateEnd=()=>gate.offsetTop+gate.offsetHeight-innerHeight;
