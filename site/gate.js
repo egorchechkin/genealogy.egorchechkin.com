@@ -163,7 +163,7 @@ function dive(t){
  const land=()=>{document.body.classList.remove('locked');window.__yT=.8;ScrollTrigger.refresh();const st=document.getElementById('ymap');scrollTo(0,st.getBoundingClientRect().top+scrollY);
      Pg=1;p=1;S.zoom=1;busy=false;clear();ScrollTrigger.update();window.playIntro&&window.playIntro();if(!window.__memoHold)window.__yUnfold&&window.__yUnfold();};
  if(RM){gsap.timeline().to(veil,{opacity:1,duration:.4}).add(land).to(veil,{opacity:0,duration:.6});return;}
- const era=document.getElementById('era'); new Image().src='img/oldmap_x.jpg'; new Image().src='img/edge.png';
+ const era=document.getElementById('era'); new Image().src='img/oldmap_x.webp'; new Image().src='img/edge.webp';
  gsap.set(era,{opacity:0,y:18});
  const land0=land, B0=sel;
  if(window.__memo){const M2=window.__memo;
@@ -173,7 +173,7 @@ function dive(t){
    .to(S,{zoom:1.32,duration:3.4,ease:'sine.inOut'},0)
    .to(era,{opacity:0,duration:.6,ease:'power1.in'},2.0)
    .add(()=>{M2.cover({clouds:true,quote:B0.k}).then(()=>{window.__memoHold=true;gsap.set(S,{sa:0});land0();unfoldMap();gsap.set([pick,mlist],{clearProps:'opacity,visibility'});
-       M2.ready(['img/oldmap_x.jpg','img/yen.jpg','img/rem.jpg']).then(()=>M2.uncover({clouds:true,onOpen:()=>{window.__memoHold=false;window.__yUnfold&&window.__yUnfold();}}));});},1.45);
+       M2.ready(['img/oldmap_x.webp','img/yen.webp','img/rem.webp']).then(()=>M2.uncover({clouds:true,onOpen:()=>{window.__memoHold=false;window.__yUnfold&&window.__yUnfold();}}));});},1.45);
  return;}
  gsap.timeline({delay:.2})
    .to([pick,mlist],{autoAlpha:0,duration:.5},0)

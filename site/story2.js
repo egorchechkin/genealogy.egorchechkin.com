@@ -18,7 +18,7 @@ const K=[
  ['Мариам (Маруся), около 1905','marusya','Младшая. В 1929 году снята в Томске. По рассказам, юрисконсульт на заводе в Нижнем Тагиле; детей не было.','подпись на снимке и семейная память']];
 const ki=document.getElementById('kidinfo'), kids=$('.kid');
 /* one steady card: preload photos, swap content with a short fade, fixed height */
-K.forEach(k=>{const im=new Image();im.src='img/'+k[1]+'.jpg';});
+K.forEach(k=>{const im=new Image();im.src='img/'+k[1]+'.webp';});
 let curK=-1;
 const box=ki.querySelector('.ki'), kImg=box.querySelector('img'), kH=box.querySelector('h3'), kP=box.querySelector('p');
 let kS=box.querySelector('small'); if(!kS){kS=document.createElement('small');kP.after(kS);}
@@ -32,7 +32,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fixKH);
 if(window.ScrollTrigger)ScrollTrigger.addEventListener('refresh',fixKH);
 function showKid(i){if(i===curK)return;curK=i;const k=K[i];
  kids.forEach(b=>b.classList.toggle('act',+b.dataset.k===i));
- const apply=()=>{kImg.src='img/'+k[1]+'.jpg';kH.textContent=k[0];kP.textContent=k[2];kS.textContent=k[3];};
+ const apply=()=>{kImg.src='img/'+k[1]+'.webp';kH.textContent=k[0];kP.textContent=k[2];kS.textContent=k[3];};
  if(window.gsap&&!matchMedia('(prefers-reduced-motion:reduce)').matches){gsap.killTweensOf(kEls);
    gsap.to(kEls,{opacity:0,duration:.14,ease:'power1.in',onComplete(){apply();gsap.to(kEls,{opacity:1,duration:.3,ease:'power1.out',stagger:.03});}});}
  else apply();}

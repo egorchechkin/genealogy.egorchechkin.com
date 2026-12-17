@@ -15,7 +15,7 @@ const gold=(x,y)=>cl(1-Math.hypot((x-980)/260,(y-400)/170));
 const C=50, X0=-200, Y0=-125, nx=2000/C, ny=1250/C, V=[];
 for(let j=0;j<=ny;j++){V.push([]);for(let i=0;i<=nx;i++){const e=(i===0||j===0||i===nx||j===ny)?0:1;V[j].push([X0+i*C+e*(rnd()-.5)*30,Y0+j*C+e*(rnd()-.5)*30]);}}
 const inOval=(x,y)=>Math.pow(Math.abs((x-800)/1000),2.5)+Math.pow(Math.abs((y-500)/625),2.5)<.5;
-let g='<image href="img/oldmap_x.jpg" x="-200" y="-125" width="2000" height="1250" preserveAspectRatio="none"/>';
+let g='<image href="img/oldmap_x.webp" x="-200" y="-125" width="2000" height="1250" preserveAspectRatio="none"/>';
 function tri(a,b,c){const x=(a[0]+b[0]+c[0])/3,y=(a[1]+b[1]+c[1])/3,n=rnd(),gd=gold(x,y),hill=cl((x-650)/700);
  const col=gd>.15?'150,105,20':(n>.5?'60,42,18':'255,244,214'), op=(gd>.15?gd*.22:0)+(.03+n*.11)*(.6+hill*.8);
  g+=`<polygon points="${a[0].toFixed(0)},${a[1].toFixed(0)} ${b[0].toFixed(0)},${b[1].toFixed(0)} ${c[0].toFixed(0)},${c[1].toFixed(0)}" fill="rgba(${col},${op.toFixed(3)})" stroke="rgba(74,56,25,.13)" stroke-width=".6"${gd>.3&&n>.55?` class="gf" style="animation-delay:${(-n*9).toFixed(1)}s"`:''}/>`;}
