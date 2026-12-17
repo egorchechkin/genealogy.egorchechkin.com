@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Родословная · Лейбовичи</title>
+<meta name="claude:search" content="Прототип страницы семейной истории с анимацией при прокрутке. Золотая линия рода идёт вниз по странице и ветвится, старые фотографии проявляются, огромные годы и фоны движутся. Тёмная страница в жанре scrollytelling, интерактивной веб-документалки.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,200;0,300;0,400;1,200;1,300&family=Spectral:ital,wght@0,200;0,300;0,400;1,200;1,300&family=Inter:wght@300;400;500;600&family=Inter+Tight:wght@200;300;400;500&display=swap">
+<style>
+:root{--disp:'Noto Serif Display',Georgia,serif;--hw:300;--text:'Inter',system-ui,sans-serif;--cap:'Noto Serif Display',Georgia,serif;--mono:'Inter',system-ui,sans-serif;
+--bg:#0B0B0C;--ink:#0B0B0C;--ink-rgb:11,11,12;--panel:#141416;--panel2:#18181B;
+--bone:#ECE9E3;--bone-rgb:236,233,227;--soft:#C9C5BD;--mute:#8C887F;--mute-rgb:140,136,127;
+--gold:#E9B464;--gold-d:#E9B464;--gold2:#F0C783;--gold3:#FBE6C4;--gold-rgb:233,180,100;--gold3-rgb:251,230,196;
+--mink:#2B2823;--mink2:#5E584E;--mred:#A0611C;--mpaper:#EEE9DE;
+--c1-rgb:242,240,236;--c2-rgb:228,225,219;--c3-rgb:205,201,193}
+*{box-sizing:border-box}
+html{background:var(--ink)}
+body{margin:0;background:var(--bg);color:var(--bone);font-family:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.serif{font-family:var(--disp)}
+#dust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+#grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:6;opacity:.11;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-4%)}60%{transform:translate(-2%,3%)}80%{transform:translate(4%,1%)}100%{transform:translate(0,0)}}
+#bar{position:fixed;left:0;top:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--gold-d),var(--gold2));z-index:20}
+#top{position:fixed;top:0;left:0;right:0;z-index:15;display:flex;justify-content:space-between;align-items:center;padding:18px 28px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);mix-blend-mode:difference}
+#top b{font-weight:400;color:var(--bone)}
+#story{position:relative}
+#line{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:3;overflow:visible}
+.sc{position:relative;min-height:112vh;padding:18vh 6vw}
+.node{position:absolute;width:1px;height:1px}
+.yr{position:absolute;left:0;top:6vh;white-space:nowrap;font-family:var(--disp);font-weight:300;font-style:italic;font-size:34vw;line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(var(--gold-rgb),.5);pointer-events:none;z-index:0;will-change:transform}
+.bgimg{position:absolute;inset:-12% 0;background-size:cover;background-position:center;opacity:.2;filter:grayscale(1) contrast(1.15);z-index:0;will-change:transform;-webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%)}
+.txt{position:relative;z-index:4;max-width:520px}
+.txt.r{margin-left:auto}
+.kick{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 18px}
+h1,h2{font-family:var(--disp);font-weight:300;margin:0;line-height:.98;letter-spacing:-.01em}
+h2{font-size:clamp(40px,5.4vw,86px)}
+h2 em,h1 em{font-style:italic;background:linear-gradient(100deg,var(--gold-d) 0%,var(--gold2) 35%,var(--gold-d) 60%,var(--gold2) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+p.lead{font-size:clamp(17px,1.35vw,21px);line-height:1.6;color:var(--soft);margin:26px 0 0}
+.tag{display:inline-block;margin-top:22px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);border-top:1px solid rgba(var(--mute-rgb),.5);padding-top:10px}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+.w>span{display:inline-block;transform:translateY(110%);will-change:transform}
+.ph{position:absolute;z-index:2;margin:0;will-change:transform}
+.ph .fr{display:block;overflow:hidden;background:var(--panel);box-shadow:0 30px 80px rgba(0,0,0,.65);clip-path:inset(100% 0 0 0);will-change:clip-path}
+.ph img{display:block;width:100%;height:auto;transform:scale(1.35);filter:blur(14px) brightness(2.2) sepia(1);will-change:transform,filter}
+.ph figcaption{font-family:var(--cap);font-size:clamp(20px,1.6vw,26px);color:var(--gold2);margin-top:12px;opacity:0;transform:rotate(-2deg);transform-origin:0 0}
+.leaf{position:absolute;z-index:4;font-family:var(--disp);font-size:clamp(22px,2.2vw,34px);line-height:1.05;opacity:0;transform:translateY(14px);transition:opacity .9s,transform .9s}
+.leaf small{display:block;font-family:var(--text);font-size:13px;color:var(--mute);letter-spacing:.04em;margin-top:6px}
+.leaf.on{opacity:1;transform:none}
+.leaf.main{color:var(--gold2)}
+.lab{position:absolute;z-index:4;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold2);white-space:nowrap;transform:translate(18px,-50%);opacity:0;transition:opacity .8s}
+.lab.on{opacity:1}
+/* intro */
+#intro{min-height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 5vw;overflow:hidden}
+#intro .bgimg{opacity:.34;inset:-8%;animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1.05) translate(-1.5%,0)}to{transform:scale(1.18) translate(1.5%,-2%)}}
+h1{font-size:clamp(64px,17vw,300px);position:relative;z-index:4;white-space:nowrap}
+h1 .ch{display:inline-block;opacity:0;transform:translateY(60%) rotate(8deg);filter:blur(18px)}
+#intro .sub{position:relative;z-index:4;max-width:560px;font-size:clamp(16px,1.4vw,21px);line-height:1.55;color:var(--soft);margin-top:3vh;opacity:0}
+#hint{position:absolute;bottom:5vh;left:50%;transform:translateX(-50%);z-index:4;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);opacity:0}
+#hint i{display:block;width:1px;height:46px;margin:12px auto 0;background:linear-gradient(var(--gold2),transparent);animation:drop 1.8s ease-in-out infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+/* gold pinned */
+#gold{min-height:0;height:340vh;padding:0}
+#gold .pin{position:sticky;top:0;height:100vh;overflow:hidden}
+#gold .track{position:absolute;top:0;left:0;height:100%;display:flex;align-items:center;gap:9vw;padding:0 12vw;will-change:transform}
+#gold .card{flex:none;position:relative;z-index:4}
+#gold .big{font-family:var(--disp);font-weight:300;font-style:italic;font-size:30vh;line-height:.85;white-space:nowrap}
+#gold .pic{width:min(58vw,820px);overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#gold .pic img{display:block;width:118%;max-width:none;filter:sepia(.5) contrast(1.05)}
+#gold .name{font-family:var(--disp);font-size:clamp(34px,6vh,72px);white-space:nowrap;font-weight:300}
+#gold .name small{display:block;font-family:var(--text);font-size:14px;color:var(--mute);letter-spacing:.06em;margin-top:8px}
+#trees{position:absolute;left:0;bottom:0;width:100%;height:46vh;z-index:1;opacity:.55}
+/* voice */
+#voice svg{position:absolute;left:0;top:30%;width:100%;height:40vh;z-index:1}
+/* finale */
+#fin{min-height:110vh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding-bottom:16vh}
+#fin .txt{max-width:760px}
+.btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:36px;position:relative;z-index:4}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 30px;border-radius:999px;font:500 16px var(--text);text-decoration:none;border:1px solid var(--bone);color:var(--bone);background:none;cursor:pointer}
+.btn.g{background:linear-gradient(100deg,var(--gold-d),var(--gold2));color:var(--ink);border-color:transparent}
+#note{position:relative;z-index:4;margin-top:9vh;font-size:13px;color:var(--mute);max-width:620px;line-height:1.6}
+@media (max-width:760px){
+ .sc{padding:14vh 7vw 10vh 16vw;min-height:0}
+ .txt,.txt.r{margin:0;max-width:none}
+ .ph{position:relative!important;left:auto!important;right:auto!important;top:auto!important;width:78%!important;margin:9vh 0 0 6%}
+ .leaf{position:relative!important;left:auto!important;top:auto!important;margin:5vh 0 0 4%}
+ .node{left:8vw!important}
+ .yr{font-size:56vw;top:2vh}
+ #gold .big{font-size:17vh} #gold .pic{width:84vw}
+ #top span:last-child{display:none}
+}
+@media (prefers-reduced-motion:reduce){#grain,h2 em,h1 em,#intro .bgimg{animation:none}}
+h1 em{background:none;animation:none}
+h1 .ch{background:linear-gradient(160deg,var(--gold2) 10%,var(--gold) 55%,var(--gold2) 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+#gate{position:relative;height:640vh}
+#gate .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:1100px;perspective-origin:50% 50%}
+#space{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+#space{opacity:0;visibility:hidden}
+.fl{opacity:0;position:absolute;left:50%;top:50%;margin:0;transform-style:preserve-3d;will-change:transform,opacity;backface-visibility:hidden}
+figure.fl{width:min(24vw,320px);padding:10px 10px 12px;background:var(--soft);box-shadow:0 40px 90px rgba(0,0,0,.7)}
+figure.fl img{display:block;width:100%;filter:sepia(.35) contrast(1.05)}
+.fl.w{font-family:var(--disp);font-style:italic;font-weight:300;font-size:clamp(80px,13vw,220px);white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px rgba(var(--gold-rgb),.55)}
+.fl.t{width:90vw;text-align:center}
+.gt{font-size:clamp(52px,12vw,210px)!important;white-space:nowrap}
+.gt em{background:linear-gradient(160deg,var(--gold2) 10%,var(--gold) 55%,var(--gold2) 95%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent}
+.gs{font-size:clamp(15px,1.5vw,20px);color:var(--bone);opacity:.85;margin:18px auto 0;max-width:34em}
+#mapwrap{position:absolute;inset:0;opacity:0;transform-origin:50% 50%;will-change:transform,opacity;-webkit-mask:url(img/edge.png) center/100% 100% no-repeat;mask:url(img/edge.png) center/100% 100% no-repeat}
+#map{width:100%;height:100%;display:block}
+#map text{font-family:var(--disp);fill:var(--mink)}
+#map .br{cursor:pointer;opacity:0;transition:opacity .6s}
+#map.ready .br{opacity:1}
+#map .br .nm{font-size:30px;font-style:italic;font-weight:500;fill:var(--mink);transition:fill .3s}
+#map .br .pl{font-family:var(--text);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;fill:var(--mink2)}
+#map .br .dot{fill:var(--mred);stroke:var(--mpaper);stroke-width:1.5;transition:r .3s}
+#map .br:hover .nm,#map .br.on .nm,#map .br:focus .nm{fill:var(--mred)}
+#map .br:hover .dot,#map .br.on .dot{r:8}
+#map .br:focus{outline:none}
+#map.dim .br:not(.on){opacity:.35}
+#map .rg{fill:var(--mred);fill-opacity:.05;stroke:var(--mred);stroke-opacity:.5;stroke-width:2.2;stroke-dasharray:7 5;transition:fill-opacity .5s,stroke-opacity .5s}
+#map .rg.on{fill-opacity:.3;stroke-opacity:.9}
+#map .rgn{font-size:15px;letter-spacing:.28em;fill:var(--mred);opacity:0;transition:opacity .5s;text-transform:uppercase}
+#map .rgn.on{opacity:.95}
+#map .city{font-size:14px;font-style:italic;fill:var(--mink2)}
+#trail{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#star{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;z-index:3}
+#star i{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--gold3);box-shadow:0 0 14px 6px rgba(var(--gold-rgb),.95),0 0 50px 20px rgba(var(--gold-rgb),.5)}
+#star.wait i{animation:pulse 1.6s ease-in-out infinite}
+#star.onmap i{background:var(--gold3);box-shadow:0 0 0 2px var(--gold),0 0 0 4px rgba(var(--gold3-rgb),.55),0 0 18px 9px rgba(var(--gold-rgb),1),0 0 56px 24px rgba(var(--gold-rgb),.7)}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.9)}}
+#ghint,#pick{position:absolute;left:0;right:0;bottom:12vh;margin:0;text-align:center;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);pointer-events:none}
+#pick{opacity:0;color:var(--mink);font-weight:500;bottom:auto;top:11vh;font-size:13px}
+#soon{position:absolute;left:50%;bottom:6vh;transform:translate(-50%,20px);opacity:0;background:rgba(var(--ink-rgb),.92);border:1px solid rgba(var(--gold-rgb),.5);color:var(--bone);padding:14px 22px;border-radius:14px;font-size:15px;line-height:1.45;max-width:min(88vw,520px);text-align:center;pointer-events:none;z-index:4}
+#soon b{font-family:var(--disp);font-style:italic;font-weight:500;font-size:22px;color:var(--gold2);display:block}
+#clouds{position:fixed;inset:0;z-index:40;pointer-events:none;overflow:hidden}#clouds i{position:absolute;left:0;top:0;border-radius:50%;will-change:transform,opacity;background:radial-gradient(ellipse at 50% 50%,rgba(var(--c1-rgb),.95) 0%,rgba(var(--c2-rgb),.7) 28%,rgba(var(--c3-rgb),.28) 52%,transparent 70%)}
+#xmap{position:fixed;inset:0;z-index:39;opacity:0;pointer-events:none;overflow:hidden}#xmap img{position:absolute;left:0;top:0;width:1600px;height:1000px;max-width:none;will-change:transform,opacity;-webkit-mask-image:radial-gradient(ellipse 60% 62% at 50% 50%,#000 78%,transparent 100%);mask-image:radial-gradient(ellipse 60% 62% at 50% 50%,#000 78%,transparent 100%)}
+#veil{position:fixed;inset:0;background:var(--ink);opacity:0;pointer-events:none;z-index:40}
+#top b{cursor:pointer;pointer-events:auto;margin-right:auto;margin-left:18px}#restart{pointer-events:auto;cursor:pointer;height:34px;padding:0 14px;border-radius:999px;border:1px solid rgba(var(--bone-rgb),.45);background:rgba(var(--ink-rgb),.5);color:var(--bone);font:500 11px var(--text);letter-spacing:.14em;text-transform:uppercase}#restart:hover{border-color:var(--gold);color:var(--gold2)}#top{mix-blend-mode:normal!important}
+@media (max-width:760px){
+ figure.fl{width:56vw}
+ #map .br .nm{font-size:40px}#map .br .pl{font-size:17px}#map .city{font-size:20px}#map .rgn{font-size:20px}
+ #pick{top:9vh}
+}
+@media (prefers-reduced-motion:reduce){#star.wait i{animation:none}}
+#snd{position:fixed;right:24px;bottom:22px;z-index:25;display:flex;align-items:flex-end;gap:3px;height:44px;padding:0 18px 0 16px;border-radius:999px;border:1px solid rgba(var(--gold-rgb),.6);background:rgba(var(--ink-rgb),.78);color:var(--bone);font:500 13px var(--text);letter-spacing:.06em;cursor:pointer;align-items:center}
+#snd i{display:block;width:2px;height:6px;background:var(--gold);border-radius:1px}
+#snd span{margin-left:9px}
+#snd.on i{animation:eq 1s ease-in-out infinite}#snd.on i:nth-child(2){animation-delay:.2s}#snd.on i:nth-child(3){animation-delay:.45s}#snd.on i:nth-child(4){animation-delay:.1s}
+@keyframes eq{0%,100%{height:5px}50%{height:18px}}
+#snd:not(.on){animation:sndp 2.4s ease-in-out infinite}
+@keyframes sndp{0%,100%{box-shadow:0 0 0 0 rgba(var(--gold-rgb),.0)}50%{box-shadow:0 0 0 8px rgba(var(--gold-rgb),.14)}}
+@media (max-width:760px){#snd{right:12px;bottom:12px}}
+@media (prefers-reduced-motion:reduce){#snd,#snd i{animation:none!important}}
+#ymap{position:relative;height:230vh;background:radial-gradient(ellipse at 50% 60%,var(--panel2) 0%,var(--ink) 70%)}
+#ymap .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:1500px;perspective-origin:50% 38%}
+.yhead{position:absolute;left:6vw;top:11vh;z-index:5;max-width:460px;pointer-events:none}
+.yhead h2{font-size:clamp(34px,4.4vw,68px)}
+.ysub{color:var(--mute);font-size:15px;line-height:1.5;margin:14px 0 0;max-width:30em}
+.ynote{position:absolute;left:6vw;bottom:4vh;margin:0;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);z-index:5}
+#yplane{position:absolute;left:50%;top:62%;width:1600px;height:1000px;transform-style:preserve-3d;will-change:transform;--bz:-16deg;--grow:0;opacity:0}
+#yplane .gr{position:absolute;left:-12.5%;top:-12.5%;width:125%;height:125%;display:block;-webkit-mask:url(img/edge.png) center/100% 100% no-repeat;mask:url(img/edge.png) center/100% 100% no-repeat}
+#yplane .shim{animation:shim 3.2s linear infinite}@keyframes shim{to{stroke-dashoffset:-58}}#yplane .gf{animation:gf 9s ease-in-out infinite}@keyframes gf{0%,80%,100%{fill:rgba(var(--gold-rgb),.12)}90%{fill:rgba(var(--gold-rgb),.75)}}
+@keyframes wt{0%,100%{fill-opacity:1}50%{fill-opacity:.72}}
+.st{position:absolute;transform-origin:50% 100%;transform:rotateZ(calc(var(--bz)*-1)) rotateX(-90deg) scaleY(clamp(0,calc((var(--grow) - var(--d))*2.6),1));pointer-events:none;backface-visibility:visible}
+.st svg{display:block;width:100%;height:100%}
+.pr{position:absolute;width:0;height:0}
+#ypins{position:absolute;inset:0;pointer-events:none;z-index:6}
+.yp{position:absolute;left:0;top:0;width:0;height:0;opacity:0}
+.yp i{position:absolute;left:-1px;bottom:0;width:2px;background:linear-gradient(var(--gold2),rgba(var(--gold-rgb),.25))}
+.yp i::after{content:"";position:absolute;left:-5px;bottom:-6px;width:12px;height:12px;border-radius:50%;background:var(--gold2);box-shadow:0 0 16px 6px rgba(var(--gold-rgb),.7);animation:pulse 2.2s ease-in-out infinite}
+.yp button{position:absolute;left:0;bottom:calc(100% + var(--h,60px));transform:translate(-50%,var(--u,0px));cursor:pointer;white-space:nowrap;text-align:center;background:rgba(var(--ink-rgb),.88);border:1px solid rgba(var(--gold-rgb),.7);border-radius:12px;padding:9px 16px 10px;color:var(--bone);transition:background .3s,color .3s,border-color .3s,box-shadow .3s}
+.yp button:hover,.yp button:focus-visible{background:var(--gold);color:var(--panel);border-color:var(--gold2);box-shadow:0 0 30px rgba(var(--gold-rgb),.5);outline:none}
+.yp b{display:block;font:italic 500 23px var(--disp);line-height:1}
+.yp small{display:block;margin-top:5px;font:500 10.5px var(--text);letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+@media (max-width:760px){.yhead{top:9vh}.ysub{font-size:14px}#yplane{top:60%}.yp b{font-size:17px}.yp small{display:none}.yp button{padding:6px 10px 7px}.yp:nth-child(odd) button{--h:26px!important}.yp:nth-child(odd) i{height:26px!important}.yp:nth-child(even) button{--h:78px!important}.yp:nth-child(even) i{height:78px!important}}
+@media (prefers-reduced-motion:reduce){#yplane .wt{animation:none}}
+
+html
+html
+html
+html
+figcaption{font-style:italic!important;font-size:15px!important;letter-spacing:.01em}
+#fonts{position:fixed;left:24px;bottom:22px;z-index:25;display:flex;align-items:center;gap:6px;height:44px;padding:0 10px 0 16px;border-radius:999px;border:1px solid rgba(var(--gold-rgb),.4);background:rgba(var(--ink-rgb),.78);color:var(--mute);font:500 12px var(--text);letter-spacing:.08em}
+#fonts button{width:30px;height:30px;border-radius:50%;border:1px solid transparent;background:none;color:var(--bone);font:500 13px var(--text);cursor:pointer}
+#fonts button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold2)}
+#quote{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 8vw;text-align:center;z-index:4;pointer-events:none}
+#quote p{font-family:var(--disp);font-style:italic;font-size:clamp(19px,2.2vw,34px);line-height:1.45;max-width:25em;margin:0;color:var(--bone)}
+#quote p span{opacity:0;display:inline-block;transform:translateY(12px);filter:blur(8px)}
+#quote cite{display:block;margin-top:34px;font:500 13px var(--text);letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-style:normal;opacity:0}
+#skip{position:absolute;right:24px;top:56px;z-index:8;height:40px;padding:0 18px;border-radius:999px;border:1px solid rgba(var(--bone-rgb),.35);background:rgba(var(--ink-rgb),.6);color:var(--bone);font:500 12px var(--text);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+#skip:hover{border-color:var(--gold);color:var(--gold2)}
+body.locked #ymap,body.locked #story{display:none}
+#map .land{font-size:26px;letter-spacing:.55em;fill:var(--mink2);opacity:.6}
+#map .land.s{font-size:17px;letter-spacing:.4em}
+#ghint{color:var(--bone)!important;font-size:13px!important;bottom:auto!important;top:calc(50% - 120px)}.spk{position:absolute;left:0;top:0;border-radius:50%;background:var(--gold3);box-shadow:0 0 8px 2px rgba(var(--gold-rgb),.9);pointer-events:none;z-index:3}#ycard{position:absolute;right:5vw;top:16vh;width:min(360px,88vw);z-index:7;background:rgba(var(--ink-rgb),.94);border:1px solid rgba(var(--gold-rgb),.6);border-radius:16px;padding:22px 24px 24px;opacity:0;transform:translateY(14px);transition:opacity .35s,transform .35s;pointer-events:none}
+#ycard.on{opacity:1;transform:none;pointer-events:auto}
+#ycard h3{font:400 30px var(--disp);margin:0 0 4px;color:var(--gold2)}
+#ycard .f{font:500 11.5px var(--text);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 14px}
+#ycard dl{margin:0 0 18px;display:grid;grid-template-columns:auto 1fr;gap:7px 14px;font-size:14.5px;line-height:1.45}
+#ycard dt{color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
+#ycard dd{margin:0;color:var(--bone)}
+#ycard button{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:linear-gradient(120deg,var(--gold),var(--gold2));color:var(--panel);font:500 14px var(--text);cursor:pointer}
+.ydown{position:absolute;left:0;right:0;bottom:4vh;margin:0;text-align:center;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);z-index:5;pointer-events:none}
+.ynote{left:6vw!important;right:6vw;bottom:auto!important;top:calc(11vh + 250px);max-width:420px;line-height:1.6;font-size:10px!important}
+#yplane .gl{animation:gl 4.5s ease-in-out infinite}
+@keyframes gl{0%,86%,100%{filter:none}92%{filter:brightness(2.6) sepia(1) saturate(3)}}
+@media (max-width:760px){#fonts{left:12px;bottom:12px;padding:0 6px 0 10px}#fonts span{display:none}#ycard{right:6vw;top:auto;bottom:11vh}#skip{right:12px;top:48px}}
+@media (prefers-reduced-motion:reduce){#yplane .gl{animation:none}}
+/*S2*/
+.sc.s2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:12vw;align-items:start;min-height:0;padding:16vh 6vw 14vh}
+.sc.s2 .col{position:relative;z-index:4;min-width:0}
+.sc.s2 .col.t{max-width:560px;justify-self:end;padding-top:6vh}
+.sc.s2.flip .col.t{order:2;justify-self:start}
+.sc.s2.flip .col.m{order:1}
+.sc.s2 h2{font-size:clamp(34px,4.2vw,68px)}
+p.more{font-size:clamp(15.5px,1.12vw,18px);line-height:1.68;color:var(--soft);margin:16px 0 0}
+.col.m{display:flex;flex-wrap:wrap;gap:5vh 3vw;align-items:flex-start;justify-content:center;padding-top:2vh}
+.pf{position:relative!important;width:min(100%,330px);cursor:default}
+.pf.big{width:min(100%,470px)}.pf.sm{width:min(46%,210px)}
+.pf .fl3{position:relative;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.pf .fr{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.pf.hasbk{cursor:pointer}
+.pf .bk{position:absolute;inset:0;background:var(--soft);color:var(--mink);transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;align-items:center;justify-content:center;padding:9%;box-shadow:0 30px 80px rgba(0,0,0,.65)}
+.pf .bk span{font-family:var(--disp);font-style:italic;font-size:clamp(14px,1.15vw,18px);line-height:1.5;transform:rotate(-2deg)}
+.pf.flp .fl3{transform:rotateY(180deg)}
+.pf figcaption{font-family:var(--text)!important;font-style:normal!important;font-size:13px!important;line-height:1.45;color:var(--mute)!important;transform:none!important;margin-top:12px;border-left:1px solid var(--gold);padding-left:12px}
+.pf figcaption b{display:block;font:italic 400 19px var(--disp);color:var(--gold2);margin-bottom:2px}
+.pf figcaption i{display:block;font-style:normal;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-top:6px}
+.pf.big{display:grid;grid-template-columns:minmax(0,1fr);}
+@media (min-width:1100px){.pf.big{width:min(100%,560px);grid-template-columns:minmax(0,1fr) 150px;column-gap:18px;align-items:end}.pf.big figcaption{margin:0 0 6px}}
+.docs{flex:1 1 100%;display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:1vh}
+.doc{flex:none;width:132px;background:none;border:0;padding:0;cursor:zoom-in;color:var(--mute);text-align:left;font:400 12px/1.4 var(--text)}
+.doc img{display:block;width:100%;height:170px;object-fit:cover;object-position:top;border:1px solid rgba(var(--gold-rgb),.35);filter:sepia(.35) brightness(.9);transition:transform .4s,filter .4s,border-color .4s;transform:rotate(-1.5deg)}
+.doc:nth-child(even) img{transform:rotate(1.5deg)}
+.doc:hover img,.doc:focus-visible img{transform:translateY(-8px) rotate(0) scale(1.04);filter:none;border-color:var(--gold2)}
+.doc span{display:block;margin-top:9px}
+#gold .docsc{display:flex;gap:22px}#gold .docsc .doc{width:150px}
+#lb{position:fixed;inset:0;z-index:60;background:rgba(var(--ink-rgb),.94);display:none;flex-direction:column;align-items:center;justify-content:center;padding:4vh 4vw;cursor:zoom-out}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:84vh;box-shadow:0 20px 80px #000}
+#lb p{color:var(--bone);font-size:14px;margin:14px 0 0}
+#lb button{position:absolute;right:20px;top:16px;width:48px;height:48px;border-radius:50%;border:1px solid rgba(var(--bone-rgb),.4);background:none;color:var(--bone);font-size:26px;cursor:pointer}
+.txt.c{margin:0 auto;text-align:center;max-width:680px}
+.kidrow{position:relative;height:30vh;margin-top:10vh;z-index:4}
+.kid{background:none;border:0;color:var(--bone);cursor:pointer;text-align:center;transform:translate(-50%,14px);padding:8px 10px}
+.kid.on{transform:translate(-50%,0)}
+.kid.kmain{position:absolute;font-family:var(--disp);font-size:clamp(26px,2.6vw,40px);color:var(--gold2);transform:translate(-50%,0);line-height:1.05}
+.kid.kmain small{display:block;font-family:var(--text);font-size:13px;color:var(--mute);letter-spacing:.04em;margin-top:6px}
+.kid:hover,.kid:focus-visible,.kid.act{color:var(--gold2);outline:none}
+.kid.act::after{content:"";display:block;height:1px;background:var(--gold);margin-top:8px}
+#kidinfo{position:relative;z-index:4;max-width:760px;margin:2vh auto 0;min-height:190px}
+#kidinfo .ki{display:grid;grid-template-columns:120px 1fr;gap:24px;align-items:center;background:rgba(var(--ink-rgb),.8);border:1px solid rgba(var(--gold-rgb),.35);border-radius:16px;padding:20px 24px}
+#kidinfo img{width:120px;height:150px;object-fit:cover;object-position:top;filter:sepia(.3)}
+#kidinfo h3{font:400 28px var(--disp);color:var(--gold2);margin:0 0 6px}
+#kidinfo p{margin:0;font-size:15.5px;line-height:1.6;color:var(--soft)}
+#kidinfo small{display:block;margin-top:10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.kidm{position:relative;z-index:4;display:flex;flex-wrap:wrap;gap:5vh 4vw;justify-content:center;align-items:flex-start;margin-top:9vh}
+.att{flex:1 1 280px;max-width:360px;background:rgba(var(--bone-rgb),.06);border:1px solid rgba(var(--gold-rgb),.3);padding:20px 22px;font-size:14px}
+.att h3{font:italic 400 22px var(--disp);color:var(--gold2);margin:0 0 12px}
+.att div{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dotted rgba(var(--mute-rgb),.35);color:var(--soft)}
+.att b{color:var(--gold2);font-weight:500;font-variant-numeric:tabular-nums}
+.att p{margin:12px 0 0;font-size:12.5px;line-height:1.5;color:var(--mute)}
+.sons{grid-column:1/-1;position:relative;z-index:4;display:flex;justify-content:center;gap:5vw;margin-top:9vh;flex-wrap:wrap}
+.sons div{text-align:center;min-width:170px;padding-top:18px;border-top:1px solid var(--gold)}
+.sons b{display:block;font:400 clamp(26px,2.6vw,40px) var(--disp);color:var(--gold2)}
+.sons span{display:block;font-size:12.5px;letter-spacing:.08em;color:var(--mute);margin-top:6px}
+.side{position:absolute;left:0;top:30vh;z-index:9;display:flex;align-items:stretch;transform:translateX(calc(-100% + 44px));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.side:hover,.side:focus-within,.side.on{transform:none}
+.side .sidep{order:1;width:min(360px,76vw);background:rgba(var(--ink-rgb),.96);border:1px solid rgba(var(--gold-rgb),.5);border-left:0;padding:22px 24px}
+.side .sideb{order:2;width:44px;writing-mode:vertical-rl;background:linear-gradient(var(--gold),var(--gold2));color:var(--panel);border:0;font:500 12px var(--text);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;border-radius:0 10px 10px 0;padding:14px 0}
+.side h3{font:400 24px var(--disp);color:var(--gold2);margin:0 0 10px}
+.side p{font-size:14.5px;line-height:1.6;color:var(--soft);margin:0 0 10px}
+.sc.s2 .bgimg{grid-column:1/-1}
+#voice.s2 #staff{position:absolute;left:0;top:30%;width:100%;height:40vh;z-index:1}
+@media (max-width:760px){
+ .sc.s2{display:block;padding:12vh 6vw 8vh 16vw}
+ .sc.s2 .col.t{max-width:none;padding-top:0}
+ .col.m{margin-top:7vh;justify-content:flex-start}
+ .pf,.pf.big{width:92%!important;margin:0!important}.pf.sm{width:46%!important}
+ .doc{width:104px}.doc img{height:136px}
+ .kidrow{height:auto;margin-top:6vh;display:flex;flex-wrap:wrap;gap:10px 18px}
+ .kid,.kid.kmain{position:relative!important;left:auto!important;top:auto!important;transform:none!important;margin:0!important;text-align:left;padding:6px 0}
+ #kidinfo .ki{grid-template-columns:80px 1fr;gap:14px;padding:14px}#kidinfo img{width:80px;height:100px}
+ .side{top:auto;bottom:6vh}
+ .txt.c{text-align:left}
+ .lab{display:none}
+}
+#pick{font-family:var(--text)!important;font-size:13px!important;letter-spacing:.22em!important;text-transform:uppercase!important;left:50%!important;right:auto!important;transform:translateX(-50%);width:max-content;max-width:92vw;padding:14px 30px 15px;background:rgba(var(--ink-rgb),.88);border:1px solid rgba(var(--gold-rgb),.45);border-radius:14px;box-shadow:0 10px 40px rgba(var(--ink-rgb),.45);color:var(--bone)!important;top:8vh!important;transition:opacity .8s;line-height:1.7}
+#pick .hw{position:relative;display:inline-block;color:var(--gold2);text-shadow:0 0 12px rgba(var(--gold-rgb),.7)}#pick .hw:after{content:"";position:absolute;left:0;right:.22em;bottom:-4px;height:1.5px;background:linear-gradient(90deg,transparent,var(--gold) 18%,var(--gold3) 50%,var(--gold) 82%,transparent);box-shadow:0 0 8px rgba(var(--gold-rgb),.8)}
+#pickb{display:block;font-style:normal;max-height:0;opacity:0;overflow:hidden;transition:max-height .45s,opacity .45s;letter-spacing:.06em;text-transform:none;font-size:15px;color:var(--soft)}
+#pick.has #pickb{max-height:4em;opacity:1;margin-top:6px}#pickb b{font:italic 500 22px var(--disp);color:var(--gold2);letter-spacing:0}
+.spk.mo{z-index:5}#ghint .hw{position:relative;display:inline-block;color:var(--gold2)}#ghint .hw:after{content:"";position:absolute;left:0;right:.22em;bottom:-7px;height:1.5px;background:linear-gradient(90deg,transparent,var(--gold) 18%,var(--gold3) 50%,var(--gold) 82%,transparent);box-shadow:0 0 8px rgba(var(--gold-rgb),.8)}
+
+#mlist{display:none}
+@media (max-width:760px){
+ figure.fl{width:46vw!important;padding:6px 6px 8px}
+ .fl.w{font-size:15vw!important}
+ #ghint{padding:0 9vw;box-sizing:border-box;line-height:1.7}
+ #map{height:52%!important;top:19vh!important;position:absolute;left:0;width:100%}
+ #mapwrap{-webkit-mask-image:none!important;mask-image:none!important}
+ #map{-webkit-mask:url(img/edge.png) center/100% 100% no-repeat;mask:url(img/edge.png) center/100% 100% no-repeat}
+ #map .br .nm,#map .br .pl{display:none}
+ #map .br .dot{r:11px}
+ #pick{top:8vh!important;font-size:11px!important;letter-spacing:.16em!important;padding:9px 10px 10px!important;width:90vw!important;box-sizing:border-box;white-space:normal}#pickb{font-size:13px}#pickb b{font-size:18px}
+ #mlist{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:absolute;left:14px;right:14px;bottom:84px;z-index:5;opacity:0;pointer-events:none;transition:opacity .6s}
+ #mlist.ready{opacity:1;pointer-events:auto}
+ #mlist button{display:flex;flex-direction:column;gap:3px;text-align:left;padding:9px 12px 10px;border-radius:10px;border:1px solid rgba(74,56,25,.55);background:rgba(var(--bone-rgb),.92);color:var(--mink);cursor:pointer}
+ #mlist button:first-child{grid-column:1/-1}
+ #mlist button b{font:italic 500 21px var(--disp)}
+ #mlist button span{font:500 9.5px var(--text);letter-spacing:.1em;text-transform:uppercase;color:var(--mink2)}
+ #mlist button.on{background:var(--mred);border-color:var(--mred);color:var(--gold3)}#mlist button.on span{color:var(--gold2)}
+ #soon{bottom:auto!important;top:calc(19vh + 73vw);width:88vw;box-sizing:border-box;padding:10px 14px;font-size:13.5px}
+ #fonts{transform:scale(.85);transform-origin:left bottom}
+}
+
+.gr .um polygon{opacity:0}.gr.unf .um polygon{animation:uf .55s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes uf{from{opacity:0;transform:scale(.15)}to{opacity:1;transform:scale(1.03)}}
+#era{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);z-index:6;text-align:center;opacity:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 6vw}
+#era:before{content:"";position:absolute;left:50%;top:50%;width:min(90vw,760px);height:340px;transform:translate(-50%,-50%);background:radial-gradient(ellipse at center,rgba(var(--ink-rgb),.82) 0%,rgba(var(--ink-rgb),.55) 45%,transparent 72%);z-index:-1}
+#era b{font:italic 400 clamp(54px,8vw,120px)/1 var(--disp);color:var(--gold2);text-shadow:0 0 30px rgba(var(--gold-rgb),.45)}
+#era span{font:500 13px var(--text);letter-spacing:.3em;text-transform:uppercase;color:var(--bone)}
+#era i{font:italic 400 clamp(20px,2.2vw,30px) var(--disp);color:var(--soft)}
+.ydown{color:var(--bone)!important;font-size:13px!important}
+.ydown .hw{position:relative;display:inline-block;color:var(--gold2);text-shadow:0 0 12px rgba(var(--gold-rgb),.7)}.ydown .hw:after{content:"";position:absolute;left:0;right:.22em;bottom:-4px;height:1.5px;background:linear-gradient(90deg,transparent,var(--gold) 18%,var(--gold3) 50%,var(--gold) 82%,transparent);box-shadow:0 0 8px rgba(var(--gold-rgb),.8)}
+html,body{overflow-x:clip;max-width:100%}#story,#ymap,#gate{overflow-x:clip}
+@media (max-width:760px){.ynote{display:none}}
+
+.em polygon{opacity:1}.em.fold polygon{animation:fo .5s ease-in both}@keyframes fo{to{opacity:0;transform:scale(.08)}}
+#line{z-index:1!important}
+.sc .col,.sc .txt,.sc .sons,.sc .kidm,.sc .docs{position:relative;z-index:2}
+#yen h2{font-size:clamp(44px,5.6vw,92px);line-height:1}
+.pf .bk.bi{padding:0;background:var(--panel);overflow:hidden}
+.pf .bk.bi img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:none}
+.pf .bk.bi span{position:absolute;left:0;right:0;bottom:0;transform:none;background:rgba(var(--ink-rgb),.84);color:var(--bone);padding:10px 14px;font-size:clamp(12px,.95vw,15px);line-height:1.4}
+.pf .bk.bi span:empty{display:none}
+.sons{margin-top:calc(9vh + 80px)!important;gap:6vw!important}
+.sons .son{opacity:0;transform:translateY(16px);transition:opacity .9s,transform .9s;border-top:0!important;padding-top:0!important}
+.sons .son.on{opacity:1;transform:none}
+.sons .son img,.sons .son .mono{display:flex;align-items:center;justify-content:center;width:104px;height:104px;border-radius:50%;object-fit:cover;object-position:50% 22%;margin:0 auto 14px;border:1px solid var(--gold);box-shadow:0 0 0 5px rgba(var(--gold-rgb),.12),0 14px 40px rgba(0,0,0,.6);filter:sepia(.3) contrast(1.05)}
+.sons .son .mono{font:italic 400 44px var(--disp);color:var(--gold2);background:var(--panel);filter:none}
+.sons .son p{font-size:13.5px;line-height:1.5;color:var(--mute);max-width:240px;margin:10px auto 0}
+
+#gold{height:300vh!important}
+#gold .river{width:min(150vw,2100px);height:74vh;position:relative}
+#gold .river svg{position:absolute;left:0;top:6%;width:100%;height:52%;overflow:visible}
+#gold .river path{fill:none;stroke-linecap:round}
+#gold .river .rw{stroke:rgba(63,127,149,.16);stroke-width:26}
+#gold .river .rl{stroke:var(--gold);stroke-opacity:.75;stroke-width:1.6}
+#gold .river .rt{stroke:var(--gold);stroke-opacity:.35;stroke-width:1.1}
+#gold .river .rname{position:absolute;left:44%;top:30%;font:italic 400 17px var(--disp);color:rgba(var(--gold-rgb),.6);letter-spacing:.2em;transform:rotate(-7deg)}
+#gold .prk{position:absolute;white-space:nowrap}
+#gold .prk i{display:block;width:9px;height:9px;border-radius:50%;background:var(--gold2);box-shadow:0 0 14px 4px rgba(var(--gold-rgb),.7);margin:0 0 10px 2px}
+#gold .prk.up{display:flex;flex-direction:column-reverse}#gold .prk.up i{margin:10px 0 0 2px}#gold .prk.up small{order:-1}
+#gold .prk b{display:block;font:300 clamp(26px,4.4vh,52px)/1.05 var(--disp);color:var(--bone)}
+#gold .prk:nth-of-type(even) b{color:var(--gold2)}
+#gold .prk small{display:block;font:400 13px var(--text);color:var(--mute);letter-spacing:.05em;margin-top:6px}
+#gold .rivt{position:absolute;left:7%;bottom:0;margin:0;max-width:min(760px,80vw);font-size:clamp(15px,1.2vw,19px);line-height:1.6;color:var(--soft)}
+#gold .rivt b{color:var(--gold2);font-weight:500}
+#gold .yrdocs{display:flex;flex-direction:column;align-items:center;gap:3vh}#gold .yrdocs .big{font-size:24vh}
+@media (max-width:760px){#gold .river{width:260vw}#gold .prk b{font-size:24px}#gold .rivt{max-width:84vw;font-size:14px}}
+.kidrow{margin-top:13vh!important}
+
+
+/* no browser scroll anchoring: card swaps under the cursor must not nudge the page */
+html,body,#story,#kids,#kidinfo{overflow-anchor:none}
+/* tighter rhythm: chapters sit closer, each still reads as its own collage */
+.sc{min-height:0;padding:10vh 6vw}
+#intro{min-height:100vh}
+.sc.s2{padding:9vh 6vw 7vh}
+.sc.s2 .col.t{padding-top:3vh}
+#fin{min-height:88vh}
+@media (max-width:760px){.sc{padding:8vh 6vw}.s2,.sc.s2{padding:8vh 6vw 6vh 16vw}.col.m{margin-top:5vh}}
+/* Михаил и Гриша: a little further apart, side by side on phones too, so the fork is symmetric */
+.sons.two{gap:16vw!important}
+html body #fonts{visibility:hidden;display:none!important}
+@media (max-width:760px){
+ #sons .sons:not(.two){flex-wrap:nowrap;gap:3vw!important;justify-content:space-between}
+ #sons .sons:not(.two) .son{min-width:0;flex:1 1 0}
+ #sons .sons:not(.two) .son img,#sons .sons:not(.two) .son .mono{width:74px;height:74px;margin-bottom:10px}
+ #sons .sons:not(.two) .son .mono{font-size:32px}
+ #sons .sons:not(.two) b{font-size:20px}
+ #sons .sons:not(.two) span{font-size:10.5px;letter-spacing:.03em;line-height:1.4}
+}
+@media (max-width:760px){#intro h1{font-size:12.4vw!important;white-space:nowrap}}
+/* five children on phones: a clean list under each other, the thread combs out to each name */
+@media (max-width:760px){
+ #kids .kidrow{flex-direction:column;flex-wrap:nowrap;gap:0;padding:0 0 0 13vw;margin-top:7vh!important}
+ #kids .kid,#kids .kid.kmain{display:flex!important;align-items:baseline;justify-content:space-between;gap:14px;width:100%;padding:12px 0!important;border-bottom:1px solid rgba(var(--bone-rgb),.09);font-size:21px;line-height:1.15;text-align:left}
+ #kids .kid.kmain{font-size:27px;padding-top:4px!important}
+ #kids .kid small{display:inline!important;margin:0!important;font:400 12px var(--text);letter-spacing:.03em;color:var(--mute);white-space:nowrap}
+ #kids .kid.act::after{display:none}
+ #kids .kid.act{color:var(--gold2)!important}
+ #kidinfo{margin-top:4vh;margin-left:13vw}
+}
+@media (min-width:761px){#ukr .sons.two{margin-top:calc(9vh + 190px)!important}}
+@media (max-width:760px){.sons.two{gap:5vw!important;flex-wrap:nowrap}.sons.two .son{min-width:0;flex:1 1 0}.sons.two .son img,.sons.two .son .mono{width:84px;height:84px}.sons.two .son .mono{font-size:36px}.sons.two .son p{font-size:12.5px}.sons.two .son span{font-size:11px;letter-spacing:.04em}}
+/* the river keeps its water; the only gold line on it is the family thread */
+#gold .river .rl{opacity:0}
+/* cartouche: old spelling, modern on hover / tap */
+#map .cart{cursor:help;pointer-events:all}
+#map .cart .od,#map .cart .nw{transition:opacity .45s ease}
+#map .cart .nw{opacity:0}
+#map .cart:hover .od,#map .cart.on .od{opacity:0}
+#map .cart:hover .nw,#map .cart.on .nw{opacity:1}
+/* the maps breathe: slow drift + cloud shadows sliding over them */
+#map{animation:mapBreath 24s ease-in-out infinite alternate}
+#mapwrap{animation:edgeFlow 17s ease-in-out infinite alternate}
+#yplane .gr{animation:mapBreath 24s ease-in-out infinite alternate,edgeFlow 17s ease-in-out infinite alternate}
+@keyframes mapBreath{0%{translate:-.7% .5%;scale:1}100%{translate:.7% -.6%;scale:1.035}}
+@keyframes edgeFlow{0%{-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-position:50% 50%;mask-position:50% 50%}50%{-webkit-mask-size:103% 104%;mask-size:103% 104%;-webkit-mask-position:53% 47%;mask-position:53% 47%}100%{-webkit-mask-size:105% 102%;mask-size:105% 102%;-webkit-mask-position:46% 53%;mask-position:46% 53%}}
+#mapwrap::before,#mapwrap::after,#yplane::before,#yplane::after{content:"";position:absolute;z-index:2;pointer-events:none;border-radius:50%;will-change:transform}
+#mapwrap::before,#yplane::before{left:-25%;top:4%;width:62%;height:58%;background:radial-gradient(closest-side,rgba(20,15,8,.22),rgba(20,15,8,.09) 60%,transparent);animation:cloudA 46s linear infinite}
+#mapwrap::after,#yplane::after{left:-35%;top:38%;width:78%;height:56%;background:radial-gradient(closest-side,rgba(255,249,236,.22),rgba(255,249,236,.08) 58%,transparent);animation:cloudB 62s linear infinite -26s}
+#yplane::before,#yplane::after{transform-style:flat}
+@keyframes cloudA{from{transform:translate3d(-30%,0,1px)}to{transform:translate3d(200%,-14%,1px)}}
+@keyframes cloudB{from{transform:translate3d(-20%,10%,1px)}to{transform:translate3d(180%,-8%,1px)}}
+@media (prefers-reduced-motion:reduce){#map,#mapwrap,#yplane .gr,#mapwrap::before,#mapwrap::after,#yplane::before,#yplane::after{animation:none}}
+/* flat accent instead of gold gradients */
+h1 em,h2 em,.gt em,h1 .ch{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:var(--gold2)!important;-webkit-text-fill-color:currentColor;animation:none!important}
+h1 em .w>span,h2 em .w>span,.gt em .w>span,h1 em .w,h2 em .w{background:none!important;color:inherit!important;-webkit-text-fill-color:currentColor}
+.btn.g,#ycard button,.side .sideb{background:var(--gold)!important;color:var(--ink)!important}
+#bar{background:var(--gold)!important}
+
+.kid{transition:color .25s}
+.kid.act::after{position:absolute;left:10%;right:10%;bottom:0;margin:0!important}
+/* side tabs: pulse until opened, so it is clear they slide out */
+.side{animation:sideNudge 2.6s ease-in-out infinite}
+.side .sideb{animation:sidePulse 2.6s ease-in-out infinite}
+.side:hover,.side:focus-within,.side.on,.side:hover .sideb,.side:focus-within .sideb,.side.on .sideb{animation:none}
+@keyframes sideNudge{0%,62%,100%{translate:0 0}74%{translate:12px 0}84%{translate:3px 0}}
+@keyframes sidePulse{0%,100%{box-shadow:0 0 0 0 rgba(var(--gold-rgb),0)}50%{box-shadow:0 0 0 5px rgba(var(--gold-rgb),.16),0 0 26px 6px rgba(var(--gold-rgb),.38)}}
+@media (prefers-reduced-motion:reduce){.side,.side .sideb{animation:none}}
+
+/* ==== Кино 2: светлая типографика на тёмном, золото только у линии и активных вещей ==== */
+[data-f="2"]{--disp:'Spectral',Georgia,serif;--hw:200}
+[data-f="3"]{--disp:'Inter Tight',system-ui,sans-serif;--hw:300}
+/* 4: test of the sakharov.space style — TT Tsars A for big titles, Praho Pro for quotes/names, TT Commons for text */
+@font-face{font-family:'TT Tsars A';src:url(fonts/tsars-a-light.woff2) format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:'TT Tsars A';src:url(fonts/tsars-a-regular.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Praho Pro';src:url(fonts/praho-light.woff2) format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:'Praho Pro';src:url(fonts/praho-light-italic.woff2) format('woff2');font-weight:300;font-style:italic;font-display:swap}
+@font-face{font-family:'Praho Pro';src:url(fonts/praho-regular.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Praho Pro';src:url(fonts/praho-medium.woff2) format('woff2');font-weight:500 600;font-display:swap}
+@font-face{font-family:'TT Commons';src:url(fonts/ttcommons-light.woff2) format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:'TT Commons';src:url(fonts/ttcommons-regular.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'TT Commons';src:url(fonts/ttcommons-medium.woff2) format('woff2');font-weight:500 600;font-display:swap}
+[data-f="4"]{--disp:'TT Tsars A','Noto Serif Display',Georgia,serif;--text:'TT Commons','Inter Tight',system-ui,sans-serif;--hw:300}
+[data-f="4"] h1,[data-f="4"] h2{text-wrap:balance}
+[data-f="4"] #gold .big,[data-f="4"] #gold .big *{font-style:normal!important}
+[data-f="4"] body,[data-f="4"] .lead,[data-f="4"] .more{font-size-adjust:none}
+[data-f="4"] h1,[data-f="4"] h2{letter-spacing:.01em;line-height:1.02}
+[data-f="4"] h1 em,[data-f="4"] h2 em,[data-f="4"] .gt em{font-style:normal}
+[data-f="4"] #quote p,[data-f="4"] h3,[data-f="4"] .kid,[data-f="4"] .leaf,[data-f="4"] .sons b,[data-f="4"] .pf figcaption b,[data-f="4"] #map .br .nm,[data-f="4"] #map .city,[data-f="4"] #gold .prk b,[data-f="4"] #ycard h3,[data-f="4"] .yp b,[data-f="4"] #hud .hy{font-family:'Praho Pro','Spectral',Georgia,serif;font-weight:300}
+/* maps: labels sit on busy paper, so they get real weight (Praho Medium names, Tsars Regular caps) */
+[data-f="4"] .yp b{font-weight:500;font-size:25px;letter-spacing:.005em}
+[data-f="4"] .yp small{font-weight:500;letter-spacing:.12em}
+[data-f="4"] .yhead{max-width:640px}
+[data-f="4"] .yhead h2{font-weight:400;font-size:clamp(32px,4.1vw,62px)}
+[data-f="4"] .yhead h2 em{color:var(--gold2)!important;font-weight:400}
+[data-f="4"] #map .br .nm{font-weight:500}
+[data-f="4"] #map .city{font-weight:400}
+[data-f="4"] #map .land,[data-f="4"] #map .cart text{font-weight:400}
+@media (max-width:760px){[data-f="4"] .yp b{font-size:18px}}
+[data-f="4"] .lead,[data-f="4"] .more,[data-f="4"] p{letter-spacing:0}
+body{font-family:var(--text);-webkit-font-smoothing:antialiased}
+h1,h2{font-weight:var(--hw);letter-spacing:-.03em;color:var(--bone)}
+[data-f="3"] h1,[data-f="3"] h2{letter-spacing:-.05em;line-height:.96}
+h1 em,h2 em,.gt em,h1 .ch{color:rgba(var(--bone-rgb),.58)!important;font-weight:var(--hw)}
+[data-f="3"] h1 em,[data-f="3"] h2 em,[data-f="3"] .gt em{font-style:normal}
+#intro h1,#intro h1 em,#intro h1 .ch{color:var(--bone)!important;font-style:normal}
+#intro h1{font-weight:var(--hw);letter-spacing:-.04em}
+#gold .big{font-style:normal;font-weight:var(--hw);letter-spacing:-.05em}
+#gold .big,#gold .big *{color:var(--gold)!important}
+.yr{font-style:normal!important;font-weight:200!important;color:rgba(var(--bone-rgb),.045)!important;-webkit-text-stroke:0!important;letter-spacing:-.05em}
+.fl.w{font-style:normal!important;font-weight:200!important;-webkit-text-stroke:1px rgba(var(--bone-rgb),.32)!important;letter-spacing:-.04em}
+.kick{font:500 11.5px var(--text)!important;letter-spacing:.24em!important;color:rgba(var(--bone-rgb),.55)!important}
+.kick:before{content:"";display:inline-block;width:28px;height:1px;background:var(--gold);vertical-align:middle;margin:-2px 12px 0 0}
+#quote p{font-weight:300;font-size:clamp(20px,2.3vw,36px);line-height:1.42}
+[data-f="3"] #quote p{font-style:normal;font-weight:300;letter-spacing:-.015em}
+#era b,#era i,.yp b,#mlist button b,#soon b,#pickb b,.pf figcaption b,#kidinfo h3,.att h3,.side h3,#ycard h3,.sons b,.kid.kmain,.leaf,#map .br .nm,#map .city{font-style:normal!important}
+#era b{font-weight:var(--hw)!important;color:var(--bone)!important;text-shadow:none!important;letter-spacing:-.04em}
+.pf figcaption b,#kidinfo h3,.att h3,.side h3,#ycard h3,.sons b,.kid.kmain,.leaf.main{color:var(--bone)!important;font-weight:400}
+.lab{color:rgba(var(--bone-rgb),.6)!important}
+figcaption,.ph figcaption{font-family:var(--text)!important;font-style:normal!important;font-size:13px!important;line-height:1.45;color:var(--mute)!important;transform:none!important}
+#xmap img{filter:saturate(.5) contrast(1.04)}
+#snd{border-color:rgba(var(--bone-rgb),.18)!important}
+/* font switcher: three modern options */
+#fonts{display:flex!important;border-color:rgba(var(--bone-rgb),.16)!important;transform:none!important}
+#fonts span{display:inline!important;margin-right:4px}
+#fonts button{width:auto!important;padding:0 12px;border-radius:999px!important;font:500 12px var(--text)!important;letter-spacing:.02em}
+#fonts button[aria-pressed="true"]{border-color:var(--gold)!important;color:var(--gold)!important}
+@media (max-width:760px){#fonts{gap:2px!important;padding:0 4px!important}#fonts span{display:none!important}#fonts button{padding:0!important;width:34px!important;font-size:0!important}#fonts button::after{content:attr(data-f);font:500 12px var(--text)}}
+/* chapter titles (HUD) */
+#hud{position:fixed;right:28px;top:14px;z-index:24;display:flex;align-items:baseline;gap:14px;height:40px;pointer-events:none;opacity:0;transform:translateY(-6px);transition:opacity .6s,transform .6s}
+html.hudon #top span{opacity:0;transition:opacity .4s}
+#hud.vis{opacity:1;transform:none}
+#hud .hy{order:2;font:300 30px/40px var(--disp);letter-spacing:-.03em;color:var(--gold);font-variant-numeric:tabular-nums}
+#hud .ht{order:1;font:500 11px/40px var(--text);letter-spacing:.2em;text-transform:uppercase;color:rgba(var(--bone-rgb),.6);white-space:nowrap;max-width:38vw;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:900px){#hud{display:none}}
+/* cursor light */
+#torch{position:fixed;left:0;top:0;width:640px;height:640px;margin:-320px 0 0 -320px;border-radius:50%;pointer-events:none;z-index:4;background:radial-gradient(circle,rgba(var(--gold-rgb),.06) 0%,rgba(var(--gold-rgb),.022) 35%,transparent 65%);will-change:transform;opacity:0;transition:opacity 1.2s}
+#torch.on{opacity:1}
+
+/* ---- transitions: clouds close, the memory spark waits, clouds open ---- */
+#memo{position:fixed;inset:0;z-index:70;pointer-events:none;visibility:hidden;overflow:hidden}
+#memo.on{visibility:visible;pointer-events:auto}
+#memo .md{position:absolute;inset:0;background:#0b0b0c;opacity:0}
+#memo .mc{position:absolute;top:-18%;height:136%;width:82vw;background:url(img/cloud.webp) left center/100% 100% no-repeat;opacity:0;will-change:transform,opacity;pointer-events:none}
+#memo .mc.l{left:-6vw}
+#memo .mc.r{right:-6vw;scale:-1 1}
+#memo .mc.f{width:74vw;top:-30%;height:160%;filter:brightness(.92)}
+#memo .mc.r.f{scale:-1 -1}
+@media (max-width:760px){#memo .mc{width:118vw}#memo .mc.l{left:-30vw}#memo .mc.r{right:-30vw}#memo .mc.f{width:108vw}}
+#memo .mm{position:absolute;left:50%;top:50%;width:min(620px,84vw);transform:translate(-50%,-50%);text-align:center;opacity:0}
+#memo .sp{position:relative;width:12px;height:12px;margin:0 auto 34px}
+#memo .sp i{position:absolute;inset:0;border-radius:50%;background:var(--gold3);box-shadow:0 0 14px 6px rgba(var(--gold-rgb),.95),0 0 60px 24px rgba(var(--gold-rgb),.45);animation:memoPulse 2.4s ease-in-out infinite}
+#memo .sp b{position:absolute;left:5px;top:5px;width:2px;height:2px;border-radius:50%;background:var(--gold2);box-shadow:0 0 6px 2px rgba(var(--gold-rgb),.8);opacity:0;animation:memoSpark 3.2s linear infinite}
+#memo .sp b:nth-of-type(1){--x:-22px;animation-delay:-.2s}#memo .sp b:nth-of-type(2){--x:16px;animation-delay:-.6s}#memo .sp b:nth-of-type(3){--x:-8px;animation-delay:-1s}
+#memo .sp b:nth-of-type(4){--x:28px;animation-delay:-1.4s}#memo .sp b:nth-of-type(5){--x:-30px;animation-delay:-1.8s}#memo .sp b:nth-of-type(6){--x:6px;animation-delay:-2.2s}
+#memo .sp b:nth-of-type(7){--x:-14px;animation-delay:-2.6s}#memo .sp b:nth-of-type(8){--x:22px;animation-delay:-3s}#memo .sp b:nth-of-type(9){--x:-4px;animation-delay:-1.2s}
+@keyframes memoPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.8}}
+@keyframes memoSpark{0%{opacity:0;transform:translate(0,0)}15%{opacity:1}100%{opacity:0;transform:translate(var(--x),-70px)}}
+#memo .mq{margin:0;font:italic 300 clamp(21px,2.3vw,30px)/1.4 'Praho Pro','Spectral',Georgia,serif;color:var(--bone);text-wrap:balance}
+#memo .ms{display:block;margin-top:18px;font:500 11px var(--text);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+#memo .ms:empty,#memo .mq:empty{display:none}
+@media (prefers-reduced-motion:reduce){#memo .sp i,#memo .sp b{animation:none}}
+.zz,.zz *,.zz ::before,.zz ::after{animation-play-state:paused!important}
+#gate.zz .stage,#ymap.zz .stage{visibility:hidden}
+#top{mix-blend-mode:normal!important}
+
+</style>
+</head>
+<body class="locked">
+<div id="bar"></div>
+<div id="top"><button id="restart" type="button">↺ Начало</button><b>Родословная</b><span>Прототип · вход</span></div>
+<div id="fonts"><span>Шрифт</span><button type="button" data-f="4">Сахаров</button><button type="button" data-f="1">Noto Serif</button><button type="button" data-f="2">Spectral</button><button type="button" data-f="3">Inter Tight</button></div>
+<button id="snd" type="button" aria-pressed="false"><i></i><i></i><i></i><i></i><span>Включить звук</span></button>
+<canvas id="dust"></canvas>
+<div id="grain"></div>
+
+<section id="gate" aria-label="Вход">
+ <div class="stage">
+  <div id="space">
+   <figure class="fl" data-x="24" data-y="20" data-z="-8025" data-r="-11"><img src="img/yen.jpg" alt=""></figure>
+   <div class="fl w" data-x="-12" data-y="21" data-z="-7850">Харбинъ</div>
+   <figure class="fl" data-x="-20" data-y="14" data-z="-7675" data-r="12"><img src="img/marusya.jpg" alt=""></figure>
+   <figure class="fl" data-x="31" data-y="-7" data-z="-7500" data-r="-10"><img src="img/family1947.jpg" alt=""></figure>
+   <figure class="fl" data-x="-37" data-y="7" data-z="-7325" data-r="8"><img src="img/b4041.jpg" alt=""></figure>
+   <div class="fl w" data-x="-12" data-y="21" data-z="-7150">Москва</div>
+   <figure class="fl" data-x="41" data-y="10" data-z="-6975" data-r="-11"><img src="img/enya_menka.jpg" alt=""></figure>
+   <figure class="fl" data-x="-28" data-y="-17" data-z="-6800" data-r="9"><img src="img/b4125.jpg" alt=""></figure>
+   <figure class="fl" data-x="33" data-y="-16" data-z="-6625" data-r="-7"><img src="img/minei.jpg" alt=""></figure>
+   <div class="fl w" data-x="-12" data-y="-25" data-z="-6450">Артёмовскъ</div>
+   <figure class="fl" data-x="-38" data-y="13" data-z="-6275" data-r="10"><img src="img/stockerau.jpg" alt=""></figure>
+   <figure class="fl" data-x="38" data-y="9" data-z="-6100" data-r="-11"><img src="img/b4252.jpg" alt=""></figure>
+   <figure class="fl" data-x="-30" data-y="-9" data-z="-5925" data-r="10"><img src="img/isai_enya.jpg" alt=""></figure>
+   <div class="fl w" data-x="-4" data-y="-25" data-z="-5750">Винница</div>
+   <figure class="fl" data-x="19" data-y="20" data-z="-5575" data-r="-12"><img src="img/b4113.jpg" alt=""></figure>
+   <figure class="fl" data-x="-22" data-y="16" data-z="-5400" data-r="7"><img src="img/kursy1927.jpg" alt=""></figure>
+   <figure class="fl" data-x="29" data-y="-6" data-z="-5225" data-r="-9"><img src="img/oyzer.jpg" alt=""></figure>
+   <div class="fl w" data-x="12" data-y="21" data-z="-5050">Томскъ</div>
+   <figure class="fl" data-x="-39" data-y="5" data-z="-4875" data-r="11"><img src="img/b4196.jpg" alt=""></figure>
+   <figure class="fl" data-x="44" data-y="10" data-z="-4700" data-r="-10"><img src="img/zina_basya_marusya.jpg" alt=""></figure>
+   <figure class="fl" data-x="-25" data-y="-13" data-z="-4525" data-r="6"><img src="img/sofia_harbin.jpg" alt=""></figure>
+   <div class="fl w" data-x="6" data-y="-25" data-z="-4350">Юрга</div>
+   <figure class="fl" data-x="34" data-y="-14" data-z="-4175" data-r="-7"><img src="img/b4274.jpg" alt=""></figure>
+   <figure class="fl" data-x="-43" data-y="11" data-z="-4000" data-r="10"><img src="img/alex_pensne.jpg" alt=""></figure>
+   <figure class="fl" data-x="39" data-y="13" data-z="-3825" data-r="-11"><img src="img/mikhail_boris.jpg" alt=""></figure>
+   <div class="fl w" data-x="-12" data-y="21" data-z="-3650">Гайсинъ</div>
+   <figure class="fl" data-x="-35" data-y="-8" data-z="-3475" data-r="7"><img src="img/b4093.jpg" alt=""></figure>
+   <figure class="fl" data-x="25" data-y="21" data-z="-3300" data-r="-7"><img src="img/enya.jpg" alt=""></figure>
+   <figure class="fl" data-x="-27" data-y="15" data-z="-3125" data-r="6"><img src="img/family_siberia.jpg" alt=""></figure>
+   <div class="fl w" data-x="-12" data-y="25" data-z="-2950">Красноярскъ</div>
+   <figure class="fl" data-x="32" data-y="-5" data-z="-2775" data-r="-10"><img src="img/b4051.jpg" alt=""></figure>
+   <figure class="fl" data-x="-33" data-y="2" data-z="-2600" data-r="7"><img src="img/iosif_form.jpg" alt=""></figure>
+   <figure class="fl" data-x="43" data-y="13" data-z="-2425" data-r="-6"><img src="img/mikhail.jpg" alt=""></figure>
+   <div class="fl w" data-x="-4" data-y="-25" data-z="-2250">Тюхтятъ</div>
+   <figure class="fl" data-x="-27" data-y="-15" data-z="-2075" data-r="6"><img src="img/b4172.jpg" alt=""></figure>
+   <figure class="fl" data-x="28" data-y="-19" data-z="-1900" data-r="-6"><img src="img/alex_child.jpg" alt=""></figure>
+   <figure class="fl" data-x="-36" data-y="11" data-z="-1725" data-r="10"><img src="img/three.jpg" alt=""></figure>
+   <div class="fl w" data-x="-12" data-y="21" data-z="-1550">Енисейскъ</div>
+   <figure class="fl" data-x="41" data-y="7" data-z="-1375" data-r="-6"><img src="img/b4236.jpg" alt=""></figure>
+   <figure class="fl" data-x="-34" data-y="-10" data-z="-1200" data-r="9"><img src="img/minei_sofia.jpg" alt=""></figure>
+  </div>
+  <div id="mapwrap"><svg id="map" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Старинная карта России с местами, откуда вышли ветви семьи"></svg></div>
+  <svg id="trail" aria-hidden="true"><clipPath id="tclip" clipPathUnits="userSpaceOnUse"><rect id="tclipr" x="-50" y="-60" width="99999" height="0"/></clipPath><g clip-path="url(#tclip)"><path id="trp" fill="none" stroke="#F0C783" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="3 11" filter="url(#rough)"/></g><path id="fly" fill="none" stroke="#F0C783" stroke-width="1.6" stroke-dasharray="2 9" stroke-linecap="round"/></svg>
+  <div id="star"><i></i></div>
+  <div id="quote"><p>«В бессонные ночи вспоминается все, чему была свидетельницей. Все пережитое мною хватит на несколько жизней, все прошло через мое сердце. Может справлюсь с задуманным, и из моих воспоминаний что-то получится…»</p><cite>Елизавета Л.</cite></div>
+  <button id="skip" type="button">Пропустить</button>
+  <div id="era"><b>1862 год</b><span>Енисейская губерния · Сибирь</span><i>Лейбовичи</i></div>
+  <div id="mlist"></div>
+  <p id="ghint">Это ваше <span class="hw">воспоминание</span>. Двигайте его вниз, чтобы отправиться в путешествие по памяти</p>
+  <p id="pick"><span>Выберите вашу ветвь памяти. <span class="hw">Воспоминание</span> ждёт</span><i id="pickb"></i></p>
+  <div id="soon" role="status"></div>
+ </div>
+</section>
+<div id="veil"></div>
+<div id="memo" aria-hidden="true"><div class="mc l b"></div><div class="mc r b"></div><div class="mc l f"></div><div class="mc r f"></div><div class="md"></div>
+<div class="mm"><div class="sp"><i></i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div><p class="mq"></p><small class="ms"></small></div></div>
+
+<div id="lb" role="dialog" aria-label="Документ"><img alt=""><p></p><button type="button" aria-label="Закрыть">×</button></div>
+<section id="ymap" aria-label="Карта мест Лейбовичей">
+ <div class="stage">
+  <div class="yhead"><p class="kick">Лейбовичи · история начинается в 1862 году</p><h2 class="serif">Енисейск и <em>золотая тайга</em></h2><p class="ysub">Наведите на место, чтобы узнать о нём, или двигайте воспоминание вниз: оно пойдёт дальше.</p></div>
+  <div id="yplane"></div>
+  <div id="ypins"></div>
+  <div id="ycard" role="dialog" aria-live="polite"></div>
+  <p class="ynote">Основа: карта «О золотых промыслах Восточной Сибири», Горный журнал, 1844</p>
+  <p class="ydown">Двигайте <span class="hw">воспоминание</span> вниз ↓</p>
+ </div>
+</section>
+
+
+<main id="story">
+<svg id="line" aria-hidden="true">
+ <defs>
+  <linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0C783"/><stop offset=".5" stop-color="#D9A04F"/><stop offset="1" stop-color="#F0C783"/></linearGradient>
+  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+  <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
+  <clipPath id="clip" clipPathUnits="userSpaceOnUse"><rect id="clipr" x="-200" y="0" width="99999" height="0"/></clipPath>
+ </defs>
+ <g clip-path="url(#clip)"><g id="paths" filter="url(#rough)"></g></g>
+ <g id="dots"></g>
+ <circle id="tipg" r="16" fill="#F0C783" filter="url(#glow)" opacity=".9"/>
+ <circle id="tip" r="3.5" fill="#FFF4E3"/>
+</svg>
+
+<section class="sc" id="intro">
+ <div class="bgimg" style="background-image:url(img/yen.jpg)"></div>
+ <h1 class="serif" aria-label="Лейбовичи"><em>Лейбовичи</em></h1>
+ <p class="sub">Енисейск, золото на таёжной реке, голос Софьи, два брата-врача. История одной линии, от середины XIX века до вас.</p>
+ <div id="hint">листайте<i></i></div>
+ <i class="node main" style="left:50%;top:86%"></i>
+</section>
+
+<section class="sc" id="pro" data-bg="#0d0d0f">
+ <div class="bgimg" data-par="-14" style="background-image:url(img/rem.jpg);opacity:.3"></div>
+ <div class="yr" data-x="-14">откуда?</div>
+ <i class="node main" data-dash="1" style="left:54%;top:22%"></i>
+ <div class="txt" style="margin-top:8vh"><p class="kick">Пролог</p><h2 class="rv">Откуда они пришли, <em>мы пока не знаем</em></h2>
+ <p class="lead rv">Самый ранний Лейбович, до которого мы дошли по бумагам, уже живёт в Сибири. Откуда он пришёл и кем был его отец Шмуль, документы молчат. В одной из ветвей семьи говорили, что род из Белоруссии; подтверждений нет. Поэтому линия здесь пунктирная.</p>
+ <span class="tag">ищем · на фоне «Чертёж земли Енисейского города», Ремезов, 1701</span></div>
+</section>
+<section class="sc s2" id="yen" data-bg="#101012">
+ <div class="yr" data-x="18">1862</div>
+ <i class="node main" data-name="Иосиф Шмулевич" style="left:50%;top:20vh" id="n_yen"></i>
+ <div class="col t"><p class="kick">Канск, 1862 год · Енисейск, 1880</p><h2 class="rv">Купец <em>Иосиф Шмулевич</em></h2><p class="lead rv">В списке канских купцов за 1862 год записано: «Іосель Шемулевъ Лейбовичъ. Жена его Либа. Сыновья Мееръ, Ананій. Дочь Лея, Ѳейга». Объявленный капитал 2400 рублей. Иоселю около тридцати.</p><p class="more rv">Дальше списки идут как кадры одной плёнки. 1864 год: капитал 3000, в семье появилась дочь Мина. 1869-й: уже «Іосифъ Шмулевичъ», капитал 6000 рублей. Январь 1880-го: ему 47, жене Любови Соломоновне 44, детей шестеро, младшей Цецилии восемь.</p><p class="more rv">В том же январе он перечисляется из канского купечества в енисейское, во вторую гильдию. Так семья оказывается в Енисейске, тогдашней столице сибирского золота. В переписи 1897 года на Кузнечной улице ещё стоит «дом наследников Лейбовича».</p><span class="tag">документы · списки купцов 1862–1880, перепись 1897 · ГАКК ф. 160</span></div>
+ <div class="col m"><figure class="ph pf big" data-par="-6" data-rot="-2"><div class="fl3"><span class="fr"><img src="img/yen.jpg" alt="Енисейск. Набережная" loading="lazy"></span></div><figcaption><b>Енисейск. Набережная</b><span>открытка начала XX века</span></figcaption></figure><div class="docs"><button type="button" class="doc" data-full="img/d/3347.jpg"><img src="img/d/3347_t.jpg" alt="" loading="lazy"><span>Список канских купцов, 1862</span></button><button type="button" class="doc" data-full="img/d/3368.jpg"><img src="img/d/3368_t.jpg" alt="" loading="lazy"><span>Список 1880 года</span></button><button type="button" class="doc" data-full="img/d/3338.jpg"><img src="img/d/3338_t.jpg" alt="" loading="lazy"><span>Перепись 1897: дом наследников</span></button></div></div>
+</section>
+<section class="sc" id="gold" data-bg="#111113">
+ <i class="node main" style="left:50%;top:50%"></i>
+ <div class="pin">
+  <svg id="trees" aria-hidden="true"></svg>
+  <div class="track">
+   <div class="card big"><em style="font-style:italic;background:linear-gradient(100deg,var(--gold-d),var(--gold2),var(--gold-d));-webkit-background-clip:text;background-clip:text;color:transparent">Золото</em></div>
+   <div class="card txt"><p class="kick">10 мая 1873 года</p><p class="lead" style="margin:0;font-size:clamp(18px,1.5vw,24px)">Купеческий капитал Иосиф вкладывает в тайгу. Он заявляет прииск на речке Мамон, притоке Удерея. Отвод в 43 десятины у самого устья получает имя Надеждо-Любовинский: вторая половина почти наверняка в честь жены, Любови Соломоновны.</p><span class="tag">документ · атлас приисков 1898 года · толкование названий — гипотеза</span></div>
+   <div class="card pic"><img src="img/draga.jpg" alt="Драга на прииске, 1912"></div>
+   <div class="card river">
+    <svg viewBox="0 0 1600 260" preserveAspectRatio="none" aria-hidden="true"><path class="rw" d="M0,150 C180,70 320,215 520,150 S850,60 1040,150 1380,215 1600,110"/><path class="rl" d="M0,150 C180,70 320,215 520,150 S850,60 1040,150 1380,215 1600,110"/><path class="rt" d="M330,20 C350,70 380,110 420,168 M905,0 C900,40 915,70 940,104 M1290,250 C1300,225 1320,205 1350,196"/></svg>
+    <span class="rname">р. Мамон</span>
+    <div class="prk" style="left:7%;top:58%"><i></i><b>Надеждо-Любовинский</b><small>1873 год · здесь в 1895-м родится Исай</small></div>
+    <div class="prk up" style="left:31%;top:8%"><i></i><b>Сицилийский</b><small>1882 год · дочери Цецилии десять лет</small></div>
+    <div class="prk" style="left:55%;top:52%"><i></i><b>Отцовский</b><small>1888 год · заявлен сыном Меером при живом отце</small></div>
+    <div class="prk up" style="left:77%;top:14%"><i></i><b>Софие-Исаевский</b><small>возможно, по невестке Софье и её отцу Исаю Хейсину</small></div>
+    <p class="rivt"><b>1874 — 1895.</b> Девятнадцать отводов: пятнадцать на Мамоне, два на Рыбной, по одному на Удерее и Ишимбе. Надеждо-Любовинский дал 6 пудов 38 фунтов золота. По меркам енисейских золотых королей дело небольшое, и с самого начала оно в долгах: уже в 1875 году Иосиф закладывает девять десятых паёв.<span class="tag" style="display:block;margin-top:10px">расположение приисков вдоль реки на рисунке условное</span></p>
+   </div>
+   <div class="card yrdocs"><div class="big" style="-webkit-text-stroke:1px rgba(var(--gold-rgb),.5);color:transparent">1898</div><div class="docsc"><button type="button" class="doc" data-full="img/d/3247.jpg"><img src="img/d/3247_t.jpg" alt=""><span>Заклад паёв, 1875</span></button><button type="button" class="doc" data-full="img/d/3397.jpg"><img src="img/d/3397_t.jpg" alt=""><span>Приговор 1889 года</span></button><button type="button" class="doc" data-full="img/d/3391.jpg"><img src="img/d/3391_t.jpg" alt=""><span>Дело о несостоятельности</span></button></div></div>
+   <div class="card txt"><p class="lead" style="margin:0;font-size:clamp(18px,1.5vw,24px)">К 1893 году Иосифа уже нет в живых, а его дело признано несостоятельным. Сын Меер выкупает у кредиторов отцовские долги, пытаясь сохранить прииски. 5 июня 1898 года отводы наследников отходят в казну. Золотая история семьи заняла ровно четверть века.</p><span class="tag">документы · дела ГАКК ф. 595</span></div>
+  </div>
+ </div>
+</section>
+<section class="sc s2 flip" id="ms" data-bg="#0d0d0f">
+ <div class="yr" data-x="-18">1890</div>
+ <i class="node main" data-name="Миней и Софья" style="left:50%;top:20vh" id="nMinei"></i>
+ <div class="col t"><p class="kick">Сын Иосифа</p><h2 class="rv">Меер, дома <em>Миней</em>, и его Софья</h2><p class="lead rv">В документах его зовут Меер, Мейер, Мееръ Іосифовъ. Дома его звали Миней: именно так записаны по отчеству его дети. В одном и том же деле 1915 года раввин пишет «Мееровичъ», а мещанская управа «Минеевичъ».</p><p class="more rv">В 1880 году, двадцати с небольшим лет, он заявляет свой первый прииск, Ново-Петропавловский. В 1895-м он «енисейский временный 2-й гильдии купец».</p><p class="more rv">Его жена Шифра-Лея, по-русски Софья, из енисейской купеческой семьи Хейсиных. У Софьи было контральто, она пела на эстраде.</p><span class="tag">имя в метрике сына — документ · девичья фамилия и голос — семейная память</span></div>
+ <div class="col m"><figure class="ph pf big" data-par="-6" data-rot="2"><div class="fl3"><span class="fr"><img src="img/minei_sofia.jpg" alt="Миней и Шифра-Лея (Софья)" loading="lazy"></span></div><figcaption><b>Миней и Шифра-Лея (Софья)</b><span>общий портрет из семейного альбома</span></figcaption></figure><figure class="ph pf sm hasbk" data-par="-6" data-rot="-4"><div class="fl3"><span class="fr"><img src="img/minei.jpg" alt="Миней, 28 марта 1890 года" loading="lazy"></span><span class="bk bi"><img src="img/bk_minei.jpg" alt="Оборот снимка" loading="lazy"><span>«На память дядѣ Емельяну Ивановичу Серебрякову отъ племянника М. Лейбовича». Кто такой дядя Серебряков, мы пока не знаем.</span></span></div><figcaption><b>Миней, 28 марта 1890 года</b><span>ателье Аксельрода, Красноярск</span><i>нажмите, чтобы увидеть оборот</i></figcaption></figure></div>
+</section>
+<section class="sc" id="kids" data-bg="#0d0d0f">
+ <div class="yr" data-x="-20">пятеро</div>
+ <div class="txt c"><p class="kick">1895 — 1905</p><h2 class="rv">Линия <em>ветвится</em></h2>
+ <p class="lead rv">У Минея и Софьи пятеро детей. Справка о составе семьи от 26 августа 1915 года перечисляет их с возрастом: Исай, 20 лет; Иосиф-Лейба; Любовь, 17; Зельда, 11; Мариам, 10. Отцу 57. Недвижимости у семьи нет.</p></div>
+ <div class="kidrow">
+ <i class="node main" id="nKids" data-name="пятеро детей" style="left:50%;top:-3vh"></i>
+ <i class="node main" style="left:50%;top:31vh"></i>
+ <button type="button" class="kid kmain" data-k="0" style="left:50%;top:17vh">Исай<small>1895 — 1961</small></button>
+ <button type="button" class="leaf kid" data-from="nKids" data-k="1" style="left:8%;top:9vh">Иосиф<small>1896 — после 1968</small></button>
+ <button type="button" class="leaf kid" data-from="nKids" data-k="2" style="left:28%;top:15vh">Любовь<small>около 1898</small></button>
+ <button type="button" class="leaf kid" data-from="nKids" data-k="3" style="left:70%;top:15vh">Зельда, Зинаида<small>около 1904 — 1990</small></button>
+ <button type="button" class="leaf kid" data-from="nKids" data-k="4" style="left:88%;top:9vh">Мариам, Маруся<small>около 1905</small></button>
+</div>
+<div id="kidinfo" aria-live="polite"><div class="ki"><img src="img/alex_child.jpg" alt=""><div><h3>Наведите на имя</h3><p>У каждого из пятерых своя судьба. Наша линия идёт через старшего, Исая.</p></div></div></div>
+ <div class="kidm"><figure class="ph pf sm" data-par="-6" data-rot="-3"><div class="fl3"><span class="fr"><img src="img/zina_basya_marusya.jpg" alt="Зина, Бася и Маруся" loading="lazy"></span></div><figcaption><b>Зина, Бася и Маруся</b><span>Томск</span></figcaption></figure><figure class="ph pf  hasbk" data-par="-6" data-rot="2"><div class="fl3"><span class="fr"><img src="img/family_siberia.jpg" alt="Сибирская родня" loading="lazy"></span><span class="bk bi"><img src="img/bk_siberia.jpg" alt="Оборот снимка" loading="lazy"><span>«Дорогим: сестре Эне, брату Сане и племяннику! Шлём свой сибирский привет»</span></span></div><figcaption><b>Сибирская родня</b><span>привет из Сибири в Винницу</span><i>нажмите, чтобы увидеть оборот</i></figcaption></figure><figure class="ph pf sm" data-par="-6" data-rot="3"><div class="fl3"><span class="fr"><img src="img/marusya.jpg" alt="Маруся" loading="lazy"></span></div><figcaption><b>Маруся</b><span>Томск, 1929</span></figcaption></figure></div>
+</section>
+<section class="sc s2" id="born" data-bg="#0d0d0f">
+ <div class="yr" data-x="18">1895</div>
+ <i class="node main" data-name="Исай" style="left:50%;top:20vh" id="n_born"></i>
+ <div class="col t"><p class="kick">19 мая 1895 года</p><h2 class="rv">Мальчик, родившийся <em>на прииске</em></h2><p class="lead rv">В январе 1895 года канский купец Поляков выдаёт Мейеру доверенность на управление Надеждо-Любовинским прииском. Семейный прииск уже чужой, сын хозяина работает на нём управляющим. 19 мая там, в тайге у устья Мамона, рождается сын.</p><p class="more rv">В метрической книге енисейской синагоги это запись № 1 за год; место записано сокращённо: «Над: Любов. пріискъ». Мальчика называют Исаия, Исай. Через много лет он станет Александром, а внуки будут звать его дедушкой Саней.</p><p class="more rv">Сезон 1895 года оказался для прииска последним. В декабре купец Гадалов предъявляет Мейеру девять опротестованных векселей на 4605 рублей 40 копеек. Мейер живёт в номере красноярской гостиницы; опись его имущества набирает 76 рублей. Домашний арест, тюремный замок; через две недели иск прекращён.</p><span class="tag">документы · метрика 1895 года, дела ГАКК ф. 595</span></div>
+ <div class="col m"><figure class="ph pf " data-par="-6" data-rot="3"><div class="fl3"><span class="fr"><img src="img/alex_child.jpg" alt="Исай" loading="lazy"></span></div><figcaption><b>Исай</b><span>потом его назовут Александром</span></figcaption></figure><div class="docs"><button type="button" class="doc" data-full="img/d/3225.jpg"><img src="img/d/3225_t.jpg" alt="" loading="lazy"><span>Доверенность Полякова, 1895</span></button><button type="button" class="doc" data-full="img/d/3197.jpg"><img src="img/d/3197_t.jpg" alt="" loading="lazy"><span>Дело по иску Гадалова</span></button></div></div>
+</section>
+<section class="sc s2 flip" id="voice" data-bg="#0e0e10">
+ <div class="yr" data-x="-18">контральто</div>
+ <i class="node main" style="left:50%;top:20vh" id="n_voice"></i>
+ <div class="col t"><p class="kick">Около 1906 — 1909</p><h2 class="rv">Гастроли, с которых она <em>не вернулась</em></h2><p class="lead rv">Три ветви семьи, не сговариваясь, рассказывают одно и то же. Софья уехала петь и умерла на гастролях, сорока трёх лет; гроб привезли домой. Чаще всего называют Харбин.</p><p class="more rv">Документа о её смерти нет. Есть фотография. На паспарту штамп харбинского ателье на Пристани. На обороте чернилами: «Мужу Минею Лейбовичу. Не потеряй». Ниже карандашом, другой рукой: «3 месяца до смерти. Мама».</p><p class="more rv">Когда это было, можно только вычислить. Младшая, Мариам, родилась около 1905-го; дочери Зинаиды говорили, что маме было три года, когда умерла бабушка. В справке 1915-го матери уже нет.</p><span class="tag">семейная память · надписи на снимке — документ · запись о смерти не найдена</span></div>
+ <div class="col m"><figure class="ph pf big hasbk" data-par="-6" data-rot="-2"><div class="fl3"><span class="fr"><img src="img/sofia_harbin.jpg" alt="Софья. Харбин" loading="lazy"></span><span class="bk"><span>«Мужу Минею Лейбовичу. Не потеряй».<br><br>Карандашом, другой рукой: «3 месяца до смерти. Мама».</span></span></div><figcaption><b>Софья. Харбин</b><span>последний снимок</span><i>нажмите, чтобы увидеть оборот</i></figcaption></figure></div><div class="bgimg" data-par="-10" style="background-image:url(img/harbin.jpg);opacity:.2"></div><svg aria-hidden="true" id="staff" preserveAspectRatio="none"></svg><i class="node end" id="nSofia" data-from="n_born" data-side="94" style="left:86%;top:70%"></i>
+</section>
+<section class="sc s2 flip" id="tomsk" data-bg="#0d0d0f">
+ <div class="yr" data-x="-18">Томскъ</div>
+ <i class="node main" data-name="Томск, 1915" style="left:50%;top:20vh" id="n_tomsk"></i>
+ <div class="col t"><p class="kick">25 сентября 1915 года</p><h2 class="rv">Императорский <em>университет</em></h2><p class="lead rv">16 августа 1906 года Исай поступает в Енисейскую мужскую гимназию и учится в ней почти девять лет. 29 апреля 1915 года он получает аттестат зрелости. 25 сентября принят в студенты медицинского факультета Императорского Томского университета.</p><p class="more rv">Чтобы уехать учиться, двадцатилетнему мещанину нужна целая пачка бумаг. Мещанская управа 19 мая 1915 года, в день его рождения, свидетельствует, что «препятствий никаких не имеется». Воинское присутствие даёт отсрочку «до 28-летнего возраста». Идёт второй год мировой войны.</p><p class="more rv">Как он учился в самом университете, дело не рассказывает: в нём нет ни зачётной книжки, ни диплома. Невестка говорила, что он окончил факультет «в семнадцатом году». Если так, это был ускоренный выпуск военного времени.</p><p class="more rv">Сестре, в мае 1917-го: «Дорогая сестрица! Будь воздержанной с этой карточкой и, глядя на неё, помни, что ведь это только карточка… Да будет памятен тебе сей „властелин“».</p><span class="tag">документы · личное дело студента, 20 листов · окончание в 1917 году — семейная память</span></div>
+ <div class="col m"><figure class="ph pf  hasbk" data-par="-6" data-rot="3"><div class="fl3"><span class="fr"><img src="img/alex_pensne.jpg" alt="Исай, май 1917 года" loading="lazy"></span><span class="bk bi"><img src="img/bk_pensne.jpg" alt="Оборот снимка" loading="lazy"><span>«Дорогая сестрица! Будь воздержанной с этой карточкой… Дана 1917 г. 24/V. Подписал И. Лейбович».</span></span></div><figcaption><b>Исай, май 1917 года</b><span>портрет в пенсне</span><i>нажмите, чтобы увидеть оборот</i></figcaption></figure><div class="att"><h3>Аттестат зрелости № 298</h3><div><span>Поведение</span><b data-n="5">5</b></div><div><span>Русский язык и словесность</span><b data-n="4">4</b></div><div><span>Философская пропедевтика</span><b data-n="5">5</b></div><div><span>Латинский язык</span><b data-n="3">3</b></div><div><span>Математика</span><b data-n="3">3</b></div><div><span>Математическая география</span><b data-n="3">3</b></div><div><span>Физика</span><b data-n="4">4</b></div><div><span>История</span><b data-n="4">4</b></div><div><span>География</span><b data-n="5">5</b></div><div><span>Законоведение</span><b data-n="4">4</b></div><div><span>Французский язык</span><b data-n="4">4</b></div><div><span>Немецкий язык</span><b data-n="4">4</b></div><p>Университетский чиновник подсчитал на отдельном листке: «Средний балл 43 : 11 = 3,91». Закон Божий прочёркнут: вероисповедание иудейское.</p></div><div class="docs"><button type="button" class="doc" data-full="img/d/3156.jpg"><img src="img/d/3156_t.jpg" alt="" loading="lazy"><span>Обложка дела</span></button><button type="button" class="doc" data-full="img/d/3169.jpg"><img src="img/d/3169_t.jpg" alt="" loading="lazy"><span>Аттестат, лист 1</span></button><button type="button" class="doc" data-full="img/d/3170.jpg"><img src="img/d/3170_t.jpg" alt="" loading="lazy"><span>Аттестат, лист 2</span></button><button type="button" class="doc" data-full="img/d/3158.jpg"><img src="img/d/3158_t.jpg" alt="" loading="lazy"><span>Постановление о приёме</span></button><button type="button" class="doc" data-full="img/d/3181.jpg"><img src="img/d/3181_t.jpg" alt="" loading="lazy"><span>Листок со средним баллом</span></button></div></div>
+</section>
+<section class="sc s2" id="orph" data-bg="#0d0d0f">
+ <div class="yr" data-x="18">1915</div>
+ <i class="node main" style="left:50%;top:20vh" id="n_orph"></i>
+ <div class="col t"><p class="kick">Енисейск, 1915 год</p><h2 class="rv">Без <em>матери</em></h2><p class="lead rv">Семейная память говорит: отец умер вскоре после матери, детей разобрали родственники. Бумаги поправляют: в 1915 году Миней жив. Ему около шестидесяти, он живёт в Енисейске с пятью детьми и тяжело болен.</p><p class="more rv">Врач красноярской больницы пишет: «действительно больной и совершенно нетрудоспособный человек». Семью держит на себе двоюродный брат детей, Моисей Абрамович Шапиро, сын старшей сестры Софьи. Раввин удостоверяет: Исай «находится на полном его иждивении».</p><p class="more rv">Миней умирает между августом 1915-го и 1922 годом. Где он похоронен, неизвестно. Младших действительно растили чужие дома: Зинаида выросла в красноярской семье, где прибирала по хозяйству.</p><span class="tag">документы · личное дело студента, ГАТО ф. 102</span></div>
+ <div class="col m"><div class="docs"><button type="button" class="doc" data-full="img/d/3165.jpg"><img src="img/d/3165_t.jpg" alt="" loading="lazy"><span>Справка врача о Минее</span></button><button type="button" class="doc" data-full="img/d/3180.jpg"><img src="img/d/3180_t.jpg" alt="" loading="lazy"><span>Удостоверение раввина</span></button><button type="button" class="doc" data-full="img/d/3161.jpg"><img src="img/d/3161_t.jpg" alt="" loading="lazy"><span>Удостоверение ефрейтора Шапиро</span></button></div></div>
+</section>
+<section class="sc s2" id="enya" data-bg="#0e0e10">
+ <div class="yr" data-x="18">Эня</div>
+ <i class="node main" data-name="Исай и Эня" style="left:50%;top:20vh" id="n_enya"></i>
+ <div class="col t"><p class="kick">Около 1917 года</p><h2 class="rv">Сошёл с поезда и <em>вернулся</em></h2><p class="lead rv">Эту историю Эня сама рассказывала внуку Борису. Молодой доктор с товарищем едут к месту назначения, куда-то на юго-запад, к Молдавии. Им нужен ночлег на два-три дня, и они просятся в еврейский дом. В доме дочь. Она поёт под гитару и танцует.</p><p class="more rv">За ней сразу начинает ухаживать товарищ: пойдёмте гулять, пойдёмте читать. Исай держится в стороне. Срок вышел. Друзья прощаются, садятся в поезд и едут дальше.</p><p class="more rv">На ближайшей станции Исай тихо сходит, возвращается пешком в тот же дом и просит у родителей её руки. Товарищ едет дальше один.</p><p class="more rv">Её звали Эня Халифман. Отец Ойзер-Вигдор, мать Ципа; в семье восемь детей. В советских документах она станет Евгенией Викторовной: Вигдор превратился в Виктора. На семейном снимке 1945 года надпись: «В воспоминании о прошлом хорошем к 28-й годовщине». Похоже, это годовщина их свадьбы 1917 года.</p><span class="tag">семейная память · рассказ Бориса, 2020 год · где стоял дом, неизвестно; вероятно, Могилёв-Подольский</span></div>
+ <div class="col m"><figure class="ph pf big" data-par="-6" data-rot="-3"><div class="fl3"><span class="fr"><img src="img/enya.jpg" alt="Эня Халифман" loading="lazy"></span></div><figcaption><b>Эня Халифман</b><span>ателье Ташкера, Бричаны</span></figcaption></figure><figure class="ph pf sm hasbk" data-par="-6" data-rot="-2"><div class="fl3"><span class="fr"><img src="img/enya_menka.jpg" alt="Эня с сестрой Менькой" loading="lazy"></span><span class="bk bi"><img src="img/bk_menka.jpg" alt="Оборот снимка" loading="lazy"><span></span></span></div><figcaption><b>Эня с сестрой Менькой</b><span>8 февраля 1918 года</span><i>нажмите, чтобы увидеть оборот</i></figcaption></figure><figure class="ph pf sm" data-par="-6" data-rot="2"><div class="fl3"><span class="fr"><img src="img/oyzer.jpg" alt="Ойзер-Вигдор Халифман" loading="lazy"></span></div><figcaption><b>Ойзер-Вигдор Халифман</b><span>отец Эни</span></figcaption></figure></div>
+</section>
+<section class="sc s2 flip" id="ukr" data-bg="#0d0d0f">
+ <div class="yr" data-x="-18">Днестр</div>
+ <i class="node main" data-name="Михаил и Гриша" style="left:50%;top:20vh" id="n_ukr"></i>
+ <div class="col t"><p class="kick">1918 — 1930-е</p><h2 class="rv">Двое сыновей: <em>Михаил и Гриша</em></h2><p class="lead rv">В Сибирь он больше не вернулся. 27 сентября 1918 года в Могилёве-Подольском у Александра и Эни рождается сын Михаил. В 1922 году второй сын, Григорий, Гриша.</p><p class="more rv">Для сестёр и брата он уже Саня. Когда именно Исай стал Александром, мы не знаем. В мае 1927 года он на курсах санитарных врачей в Ленинграде. Около 1929 года семья живёт в Тульчине, в одном дворе с семьёй Лесничевских. У Лесничевских двухлетняя дочь Лиза; одиннадцатилетний Миша Лейбович её нянчит.</p><p class="more rv">Летом 1929-го он единственный раз возвращается в Сибирь. 10 июня архивариус Томского университета Косенко выдаёт ему из старого студенческого дела аттестат и метрику и оставляет об этом записку. Карточка подписана: «Пусть будет сия карточка воспоминанием проведённых совместно 8 дней в городе Томске».</p><p class="more rv">В тридцатые годы Лейбовичи в Виннице. Александр Моисеевич служит старшим санитарным врачом по пищевой промышленности области. Дома живёт собака Мирта.</p><span class="tag">документы и подписи на снимках · Тульчин и Мирта — воспоминания Елизаветы Борисовны</span></div>
+ <div class="col m"><figure class="ph pf big" data-par="-6" data-rot="3"><div class="fl3"><span class="fr"><img src="img/isai_enya.jpg" alt="Исай и Эня" loading="lazy"></span></div><figcaption><b>Исай и Эня</b><span>1917 год</span></figcaption></figure><figure class="ph pf  hasbk" data-par="-6" data-rot="-2"><div class="fl3"><span class="fr"><img src="img/three.jpg" alt="Томск, июнь 1929 года" loading="lazy"></span><span class="bk bi"><img src="img/bk_three.jpg" alt="Оборот снимка" loading="lazy"><span>«Пусть будет сия карточка воспоминанием проведённых совместно 8 дней в городе Томске. Эта тройка далёкой окраины Сибири шлёт свой горячий привет семейству Лейбовичей».</span></span></div><figcaption><b>Томск, июнь 1929 года</b><span>в медиатеке подписаны как Иосиф, Люба и Исай; состав «тройки» под вопросом</span><i>нажмите, чтобы увидеть оборот</i></figcaption></figure><figure class="ph pf " data-par="-6" data-rot="2"><div class="fl3"><span class="fr"><img src="img/kursy1927.jpg" alt="Курсы санитарных врачей" loading="lazy"></span></div><figcaption><b>Курсы санитарных врачей</b><span>Ленинград, май 1927 года</span></figcaption></figure><figure class="ph pf sm" data-par="-6" data-rot="-3"><div class="fl3"><span class="fr"><img src="img/alex1930.jpg" alt="Александр Моисеевич" loading="lazy"></span></div><figcaption><b>Александр Моисеевич</b><span>1930 год</span></figcaption></figure><div class="docs"><button type="button" class="doc" data-full="img/d/3157.jpg"><img src="img/d/3157_t.jpg" alt="" loading="lazy"><span>Записка архивариуса, 1929</span></button></div></div><div class="sons two"><div class="lf2 son" data-from="n_ukr" data-via="1"><img src="img/mikhail.jpg" alt=""><b>Михаил</b><span>27 сентября 1918 · Могилёв-Подольский</span><p>Старший. Через него наша линия идёт дальше.</p></div><div class="lf2 son" data-from="n_ukr"><em class="mono">Г</em><b>Григорий</b><span>1922 — 1990 · Гриша</span><p>Младший. Жил в Виннице с женой Фримой Ароновной, детей у них не было.</p></div></div>
+</section>
+<section class="sc s2" id="war" data-bg="#0d0d0f">
+ <div class="yr" data-x="18">1941</div>
+ <i class="node main" data-name="Александр, Михаил, Иосиф" style="left:50%;top:20vh" id="n_war"></i>
+ <div class="col t"><p class="kick">1941 — 1945</p><h2 class="rv">Война. <em>Отец, сын и брат</em></h2><p class="lead rv">Михаил призван в феврале 1940-го, курсант Харьковского военного училища. В 1941-м ускоренный выпуск: командир радиовзвода. На фронте с августа 1941 года. Под Москвой его контузило.</p><p class="more rv">Вместо санатория он просит разрешения съездить к родителям: через розыск ему ответили, что подполковник медицинской службы Лейбович, его жена и младший сын в Астрахани. Отец командует там эвакогоспиталем.</p><p class="more rv">В приёмной говорят, что к начальнику нельзя, у него совещание. «Мне можно», — говорит он и открывает дверь. Отец плохо видит и в ту минуту без очков: «Вы почему врываетесь в кабинет? Видите, я занят?!» Гриша, сидящий в кабинете, кричит: «Папа, это ведь Мишка!!!»</p><p class="more rv">25 мая 1944 года начальник эвакогоспиталя № 1295 подполковник медслужбы Александр Моисеевич Лейбович награждён орденом Красной Звезды. Михаил заканчивает войну гвардии лейтенантом; 9 мая 1945 года он в Штоккерау, в Австрии. Брат Александра, Иосиф, тоже военврач, майор медслужбы.</p><span class="tag">военный билет и приказ — документы · встреча в Астрахани — воспоминания Елизаветы Борисовны</span></div>
+ <div class="col m"><figure class="ph pf big" data-par="-6" data-rot="2"><div class="fl3"><span class="fr"><img src="img/stockerau.jpg" alt="9 мая 1945 года" loading="lazy"></span></div><figcaption><b>9 мая 1945 года</b><span>Штоккерау, Австрия</span></figcaption></figure><figure class="ph pf sm" data-par="-6" data-rot="-3"><div class="fl3"><span class="fr"><img src="img/iosif_form.jpg" alt="Иосиф Минеевич" loading="lazy"></span></div><figcaption><b>Иосиф Минеевич</b><span>брат Исая (Александра); дарит снимок «племяннику М. А.»</span></figcaption></figure><figure class="ph pf " data-par="-6" data-rot="3"><div class="fl3"><span class="fr"><img src="img/anniv.jpg" alt="1945 год" loading="lazy"></span></div><figcaption><b>1945 год</b><span>«В воспоминании о прошлом хорошем к 28-й годовщине»</span></figcaption></figure><div class="docs"><button type="button" class="doc" data-full="img/d/3057.jpg"><img src="img/d/3057_t.jpg" alt="" loading="lazy"><span>Военный билет Михаила</span></button><button type="button" class="doc" data-full="img/d/3041.jpg"><img src="img/d/3041_t.jpg" alt="" loading="lazy"><span>Болгарская медаль</span></button></div></div><aside class="side"><button type="button" class="sideb">Два брата, два врача</button><div class="sidep"><h3>Два брата, два врача</h3><p><b>Исай (Александр)</b> окончил медицинский факультет в Томске, санитарный врач, в войну подполковник, начальник эвакогоспиталя № 1295.</p><p><b>Иосиф</b> шёл к этому дольше: с 1915 года в красноярской фельдшерской школе, фельдшер военного госпиталя в 1918–1920 годах, в 1922-м «студент-медик». С 1939 года военврач, в войну майор медслужбы, две медали. После войны детский врач в Красноярске.</p></div></aside>
+</section>
+<section class="sc s2 flip" id="liza" data-bg="#0e0e10">
+ <div class="yr" data-x="-18">Лиза</div>
+ <i class="node main" data-name="Михаил и Лиза" style="left:50%;top:20vh" id="n_liza"></i>
+ <div class="col t"><p class="kick">14 декабря 1946 года</p><h2 class="rv">«А ты уже <em>совсем большая</em>»</h2><p class="lead rv">Елизавета Лесничевская родилась 16 января 1927 года в Гайсине. Та самая двухлетняя Лиза из тульчинского двора. После войны она учится в педагогическом институте в Виннице.</p><p class="more rv">Осенью 1946 года по дороге на автобусную станцию она встречает Евгению Викторовну с двумя сыновьями: они идут с вокзала, Миша приехал в отпуск из Венгрии. «А ты уже совсем большая», — говорит он.</p><p class="more rv">Через неделю Лиза с подругой заходит к Лейбовичам перед кино. Евгения Викторовна идёт с ними, садится рядом и весь сеанс, мешая зрителям, рассказывает о своём сыне. С этого вечера Миша встречает её у библиотеки каждый день.</p><p class="more rv">14 декабря 1946 года свадьба; 19-го он уезжает в часть. «Мадам Лейбович» ещё нет двадцати. Около 2010 года она напишет для детей и внуков «Дела давно минувших дней». С её слов начинается этот сайт.</p><span class="tag">воспоминания Елизаветы Борисовны · дата брака — документ</span></div>
+ <div class="col m"><figure class="ph pf big" data-par="-6" data-rot="-2"><div class="fl3"><span class="fr"><img src="img/family1947.jpg" alt="1 января 1947 года" loading="lazy"></span></div><figcaption><b>1 января 1947 года</b><span>Александр, Эня, Михаил с молодой женой, Гриша</span></figcaption></figure><div class="docs"><button type="button" class="doc" data-full="img/d/3127.jpg"><img src="img/d/3127_t.jpg" alt="" loading="lazy"><span>Свидетельство о браке, 1946</span></button><button type="button" class="doc" data-full="img/d/3066.jpg"><img src="img/d/3066_t.jpg" alt="" loading="lazy"><span>Диплом, 1949</span></button></div></div>
+</section>
+<section class="sc s2 flip" id="home" data-bg="#0c0c0e">
+ <div class="yr" data-x="-18">Винница</div>
+ <i class="node main" data-name="Три поколения" style="left:50%;top:20vh" id="n_home"></i>
+ <div class="col t"><p class="kick">Улица 9 Января</p><h2 class="rv">Дедушка Саня и <em>бабушка Эня</em></h2><p class="lead rv">Винница, улица 9 Января. Здесь живут дедушка Саня и бабушка Эня, сюда возвращается из гарнизонов семья сына. Гриша с женой Фримой Ароновной тоже в Виннице.</p><p class="more rv">После войны Александр Моисеевич главный санитарный врач по пищевой промышленности трёх областей, с 1951 года на пенсии. Говорили, что он очень хорошо знал древнееврейский.</p><p class="more rv">Позже семья Михаила переезжает к бабушке Эне. Борис помнит: она ставила его раскладушку возле своей кровати, чтобы ночью было кого позвать. В 1972 году в Красноярске родилась её правнучка, и девочку назвали Женей.</p><span class="tag">документы и семейная память</span></div>
+ <div class="col m"><figure class="ph pf big" data-par="-6" data-rot="-2"><div class="fl3"><span class="fr"><img src="img/nemirov.jpg" alt="Немиров, 15 июля 1951 года" loading="lazy"></span></div><figcaption><b>Немиров, 15 июля 1951 года</b><span>три поколения на одном снимке</span></figcaption></figure><figure class="ph pf  hasbk" data-par="-6" data-rot="3"><div class="fl3"><span class="fr"><img src="img/mikhail_boris.jpg" alt="Михаил и Борис" loading="lazy"></span><span class="bk bi"><img src="img/bk_mb.jpg" alt="Оборот снимка" loading="lazy"><span>«На добрую и долгую память лучшему другу и товарищу, с которым провожу свои лучшие юные годы. Михаилу от лучшего друга Бориса. г. Винница, 20/VIII-1932 г.»</span></span></div><figcaption><b>Михаил и Борис</b><span>Винница, 1932 год</span><i>нажмите, чтобы увидеть оборот</i></figcaption></figure></div>
+</section>
+<section class="sc s2" id="sons" data-bg="#0d0d0f">
+ <div class="yr" data-x="18">трое</div>
+ <i class="node main" data-name="Виктор, Борис, Леонид" style="left:50%;top:20vh" id="n_sons"></i>
+ <div class="col t"><p class="kick">1948 — 1954</p><h2 class="rv">Виктор, Борис <em>и Леонид</em></h2><p class="lead rv">Весной 1948 года из Румынии в Винницу летит телеграмма: «Рожать в Виннице. Если будет сын, назовём Виктор». Имя выбрано в память об отце Эни, Ойзере-Вигдоре.</p><p class="more rv">Офицерская служба водит семью по карте: Арад и Констанца в Румынии, Сталинабад, Самарканд, Копал в Казахстане. В 1953-м Михаил уволен в запас. Потом Теплик, Немиров и снова Винница, где он до пенсии учит связистов. Лиза преподаёт русский язык и литературу.</p><p class="more rv">На снимке 1 октября 1951 года надпись: «Милым и славным, дорогим дедушке Сане, бабушке Эне от их внуков Вити и Борика».</p><span class="tag">свидетельства о рождении — документы · телеграмма — воспоминания</span></div>
+ <div class="col m"><figure class="ph pf big" data-par="-6" data-rot="2"><div class="fl3"><span class="fr"><img src="img/family1969.jpg" alt="Семья Лейбович, 1969 год" loading="lazy"></span></div><figcaption><b>Семья Лейбович, 1969 год</b><span>родители и трое сыновей</span></figcaption></figure><figure class="ph pf sm hasbk" data-par="-6" data-rot="-3"><div class="fl3"><span class="fr"><img src="img/liza_vitya.jpg" alt="Лиза с Витей" loading="lazy"></span><span class="bk bi"><img src="img/bk_lizavitya.jpg" alt="Оборот снимка" loading="lazy"><span></span></span></div><figcaption><b>Лиза с Витей</b><span>июль 1948 года</span><i>нажмите, чтобы увидеть оборот</i></figcaption></figure><figure class="ph pf sm" data-par="-6" data-rot="3"><div class="fl3"><span class="fr"><img src="img/mikhail.jpg" alt="Михаил Александрович" loading="lazy"></span></div><figcaption><b>Михаил Александрович</b><span>1918 — 1981</span></figcaption></figure></div><div class="sons"><div class="lf2 son" data-from="n_sons"><img src="img/vitya1948.jpg" alt=""><b>Виктор</b><span>14 апреля 1948 · Винница</span></div><div class="lf2 son" data-from="n_sons"><img src="img/vitya_borya1952.jpg" alt="" style="object-position:28% 30%"><b>Борис</b><span>27 марта 1951 · Сталинабад</span></div><div class="lf2 son" data-from="n_sons"><em class="mono">Л</em><b>Леонид</b><span>9 июля 1954 · Теплик</span></div></div>
+</section>
+<section class="sc" id="fin" data-bg="#0f0f11">
+ <i class="node main" style="left:50%;top:30%"></i>
+ <div class="txt">
+  <h2 class="rv" style="font-size:clamp(48px,8vw,130px)">Линия идёт дальше. <em>К вам</em></h2>
+  <p class="lead rv">Здесь история переходит в общее древо, где у каждого своя карточка, свои снимки и документы.</p>
+ </div>
+ <div class="btns"><button class="btn g" type="button" id="again">Пройти ещё раз</button><span class="btn" style="opacity:.6">Древо и медиатека: следующий шаг</span></div>
+ <p id="note">Это прототип движения, не готовая страница. Снимки настоящие, из альбома Лейбовичей. Звук и голос, карта переездов и переход в древо пока не подключены.</p>
+</section>
+</main>
+
+<script src="gsap.min.js"></script>
+<script src="ScrollTrigger.min.js"></script>
+<script src="app.js"></script>
+<script src="story2.js"></script>
+<script src="mapdata.js"></script>
+<script src="gate.js"></script>
+<script src="ymap.js"></script>
+<script src="sound.js"></script>
+<script src="theme.js"></script>
+<script src="kino2.js"></script>
+<script src="trans.js"></script>
+</body>
+</html>
