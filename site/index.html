@@ -554,6 +554,28 @@ html.hudon #top span{opacity:0;transition:opacity .4s}
 .yp.pul button::after{content:'';position:absolute;inset:-7px;border-radius:17px;border:1px solid rgba(var(--gold-rgb),.85);opacity:0;animation:yPul 2.6s ease-out infinite;pointer-events:none}
 @keyframes yPul{0%{opacity:.9;transform:scale(.97)}100%{opacity:0;transform:scale(1.2)}}
 @media (prefers-reduced-motion:reduce){.yp.pul button::after{animation:none}}
+
+/* ---- entry: the signature under the quote ---- */
+#quote .qbox{display:flex;flex-direction:column;align-items:center;max-width:100%}
+#quote cite{align-self:flex-end;margin-top:26px;padding-right:.3em;font:italic 300 clamp(17px,1.45vw,23px) 'Praho Pro','Spectral',Georgia,serif!important;letter-spacing:.01em!important;text-transform:none!important;color:var(--gold2)!important}
+#quote cite::before{content:'— ';opacity:.6}
+/* ---- the corridor: city names a little smaller and clearer ---- */
+.fl.w{font-size:clamp(56px,8.6vw,150px)!important;color:rgba(var(--gold-rgb),.07)!important;-webkit-text-stroke:1.2px rgba(var(--gold-rgb),.72)!important;text-shadow:0 0 34px rgba(var(--gold-rgb),.22)}
+@media (max-width:760px){.fl.w{font-size:11vw!important}}
+/* ---- stopping on a photo ---- */
+#space figure.fl{cursor:pointer;transition:scale .45s cubic-bezier(.2,.8,.2,1)}
+@media (hover:hover){#space figure.fl:hover{scale:1.04}}
+#space figure.fl.on{scale:1.13;z-index:2}
+#space figure.fl.pop{animation:flPop .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes flPop{0%{scale:1}45%{scale:1.2}75%{scale:1.1}100%{scale:1.13}}
+#space .flc{position:absolute;left:0;right:0;top:100%;margin-top:12px;padding:12px 14px 13px;background:rgba(var(--ink-rgb),.9);border:1px solid rgba(var(--gold-rgb),.45);border-radius:10px;
+ opacity:0;transform:translateY(-6px);transition:opacity .35s,transform .35s;pointer-events:none;text-align:left}
+#space figure.fl.on .flc{opacity:1;transform:none}
+#space .flc b{display:block;font:400 21px/1.25 'Praho Pro','Spectral',Georgia,serif;color:var(--bone)}
+#space .flc span{display:block;margin-top:5px;font:500 14px/1.45 var(--text);color:var(--mute)}
+#space .flc i{display:block;margin-top:10px;font:500 11.5px var(--text);letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:var(--gold)}
+@media (prefers-reduced-motion:reduce){#space figure.fl.pop{animation:none}}
+@media (max-width:760px){#space .flc{left:-40%;right:-40%;padding:10px 12px 11px}#space .flc b{font-size:17px}#space .flc span{font-size:12.5px}}
 </style>
 <link rel="preload" href="fonts/tsars-a-light.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/tsars-a-regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -626,7 +648,7 @@ window.__boot=new Promise(function(res){var t0=Date.now(),fin=false;
   <div id="mapwrap"><svg id="map" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Старинная карта России с местами, откуда вышли ветви семьи"></svg></div>
   <svg id="trail" aria-hidden="true"><clipPath id="tclip" clipPathUnits="userSpaceOnUse"><rect id="tclipr" x="-50" y="-60" width="99999" height="0"/></clipPath><g clip-path="url(#tclip)"><path id="trp" fill="none" stroke="#F0C783" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="3 11" filter="url(#rough)"/></g><path id="fly" fill="none" stroke="#F0C783" stroke-width="1.6" stroke-dasharray="2 9" stroke-linecap="round"/></svg>
   <div id="star"><i></i></div>
-  <div id="quote"><p>«В бессонные ночи вспоминается все, чему была свидетельницей. Все пережитое мною хватит на несколько жизней, все прошло через мое сердце. Может справлюсь с задуманным, и из моих воспоминаний что-то получится…»</p><cite>Елизавета Л.</cite></div>
+  <div id="quote"><div class="qbox"><p>«В бессонные ночи вспоминается все, чему была свидетельницей. Все пережитое мною хватит на несколько жизней, все прошло через мое сердце. Может справлюсь с задуманным, и из моих воспоминаний что-то получится…»</p><cite>Елизавета Л.</cite></div></div>
   <button id="skip" type="button">Пропустить</button>
   <div id="era"><b>1862 год</b><span>Енисейская губерния · Сибирь</span><i>Лейбовичи</i></div>
   <div id="mlist"></div>

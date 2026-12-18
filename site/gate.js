@@ -52,7 +52,7 @@ function scr(p){const pt=map.createSVGPoint();pt.x=p[0];pt.y=p[1];const r=pt.mat
 const fl=$('.fl',space).map((el,i)=>{const d=el.dataset, z=+d.z-1150, sm=small(), fig=el.tagName==='FIGURE';
  if(sm&&fig&&i%3===2){el.style.display='none';}
  const x=sm?(fig?d.x*.42:0):d.x, y=sm?(fig?(d.y<0?-1:1)*(15+Math.abs(d.y)*.75):d.y*.4):d.y;
- el.style.transform=`translate(-50%,-50%) translate3d(${x}vw,${y}vh,${z}px) rotateY(${sm?(d.r||0)*.5:(d.r||0)}deg)`;return {el,z};});
+ el.style.transform=`translate(-50%,-50%) translate3d(${x}vw,${y}vh,${z}px) rotateY(${sm?(d.r||0)*.5:(d.r||0)}deg)`;return {el,z};});window.__fl=fl;
 
 /* ---------- trail ---------- */
 let W=0,H=0,TL=0;
@@ -122,11 +122,11 @@ function render(){
  const ready=p>.86;
  if(gate.getBoundingClientRect().bottom>-50){
   const m=cl((p-.5)/.34), e=1-Math.pow(1-m,3), k=1-e, pe=m*m*(3-2*m);
-  const cam=cl((p-.05)/.62)*8950, so=QG.v*cl((p-.03)/.05)*(1-cl((m-.3)/.55));
+  if(QG.v>.02)QG.c0=QG.c0==null?Math.max(.05,p):Math.min(QG.c0,Math.max(.05,p)); const c0=QG.c0==null?.05:QG.c0;const cam=-700+cl((p-c0)/Math.max(.18,.67-c0))*9650, so=QG.v*cl((p-.03)/.05)*(1-cl((m-.3)/.55)); window.__cam=cam;if(window.__flOn&&Math.abs(cam-window.__flOn.c)>320)window.__flClose();
   if(!QG.done&&p>.06) quoteOut(); if(!QG.fin&&p>.2) finishIntro();
   space.style.opacity=so; space.style.visibility=so<=0?'hidden':'visible';
   if(so>0){ space.style.transform=`translateY(${-pe*95}vh) rotateX(${-pe*58}deg) rotateY(${mx*4}deg) rotateX(${-my*2.2}deg) translateZ(${cam}px)`;
-   fl.forEach(f=>{const d=f.z+cam;const fi=cl((d+2150)/1350),fo=cl((560-d)/700);f.el.style.opacity=(fi*fi*(3-2*fi))*(fo*fo*(3-2*fo));}); }
+   fl.forEach(f=>{const d=f.z+cam;const fi=cl((d+2150)/1350),fo=cl((560-d)/700);let o=Math.round((fi*fi*(3-2*fi))*(fo*fo*(3-2*fo))*100)/100;if(window.__flOn&&window.__flOn.f===f)o=Math.max(o,.92);if(o!==f.o){f.o=o;f.el.style.opacity=o;const v=o>0?'visible':'hidden';if(v!==f.v){f.v=v;f.el.style.visibility=v;}}}); }
   wrap.style.opacity=cl(m*2.4); wrap.style.visibility=m<=0?'hidden':'visible';
   wrap.style.transformOrigin=S.zoom>1?`${S.ox}px ${S.oy}px`:'50% 50%';
   wrap.style.transform=`translateY(${k*40}%) rotateX(${k*66}deg) rotateY(${mx*2.5*k}deg) scale(${(1+k*.8)*S.zoom})`;
@@ -209,3 +209,20 @@ window.__gate={choose:k=>choose(BR.find(b=>b.k===k))};
 
 /* cartouche: tap toggles the modern spelling on touch screens */
 document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('#map .cart');if(c){c.classList.toggle('on');e.stopPropagation();}},true);
+
+/* stopping on a photo: a click lifts it a little and tells what is on it; scrolling on puts it back */
+(function(){const CAP={"yen": ["Енисейск. Набережная", "открытка начала XX века"], "marusya": ["Маруся", "Томск, 1929"], "family1947": ["Александр, Эня, Михаил с молодой женой, Гриша", "1 января 1947 года"], "enya_menka": ["Эня с сестрой Менькой", "8 февраля 1918 года"], "minei": ["Миней, 28 марта 1890 года", "ателье Аксельрода, Красноярск"], "stockerau": ["Михаил", "9 мая 1945 года, Штоккерау, Австрия"], "isai_enya": ["Исай и Эня", "1917 год"], "kursy1927": ["Курсы санитарных врачей", "Ленинград, май 1927 года"], "oyzer": ["Ойзер-Вигдор Халифман", "отец Эни"], "zina_basya_marusya": ["Зина, Бася и Маруся", "Томск"], "sofia_harbin": ["Софья. Харбин", "последний снимок"], "alex_pensne": ["Исай, май 1917 года", "портрет в пенсне"], "mikhail_boris": ["Михаил и Борис", "Винница, 1932 год"], "enya": ["Эня Халифман", "ателье Ташкера, Бричаны"], "family_siberia": ["Сибирская родня", "привет из Сибири в Винницу"], "iosif_form": ["Иосиф Минеевич", "брат Исая (Александра); дарит снимок «племяннику М. А.»"], "mikhail": ["Михаил Александрович", "1918 — 1981"], "alex_child": ["Исай", "потом его назовут Александром"], "three": ["Иосиф, Люба и Исай", "Томск, июнь 1929 года; состав «тройки» под вопросом"], "minei_sofia": ["Миней и Шифра-Лея (Софья)", "общий портрет из семейного альбома"]}, NO=["Кто на снимке — пока не подписано", "из семейного архива"];
+ const fl=window.__fl||[];
+ function close(){const o=window.__flOn;if(!o)return;o.f.el.classList.remove('on');window.__flOn=null;}
+ window.__flClose=close;
+ fl.forEach(f=>{const el=f.el;if(el.tagName!=='FIGURE')return;const im=el.querySelector('img');if(!im)return;
+  const k=((im.getAttribute('data-gsrc')||im.getAttribute('src')||'').match(/img\/([a-z0-9_]+)/)||[])[1];const c=CAP[k]||NO;
+  const cap=document.createElement('figcaption');cap.className='flc';cap.innerHTML='<b></b><span></span><i>листайте дальше ↓</i>';
+  cap.children[0].textContent=c[0];cap.children[1].textContent=c[1];el.appendChild(cap);
+  el.setAttribute('tabindex','0');el.setAttribute('role','button');el.setAttribute('aria-label',c[0]);
+  const go=e=>{e.stopPropagation();if(window.__flOn&&window.__flOn.f===f){close();return;}close();
+   el.classList.remove('pop');void el.offsetWidth;el.classList.add('on','pop');window.__flOn={f,c:window.__cam||0};};
+  el.addEventListener('click',go);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(e);}});});
+ document.addEventListener('click',e=>{if(window.__flOn&&!e.target.closest('#space figure'))close();});
+ addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+})();
