@@ -43,7 +43,7 @@ BR.forEach(B=>{const [x,y]=B.p;
  map.innerHTML='<defs><mask id="emm" maskUnits="userSpaceOnUse" x="-100" y="-100" width="1800" height="1100"><g class="em" fill="#fff" stroke="#fff" stroke-width="3">'+tr+'</g></mask></defs><g id="mroot">'+h+'</g>';}
 function foldMap(cx,cy){/* light version: no per-triangle SVG mask, only opacity+scale on one layer */const pt=scr([cx,cy]),r=map.getBoundingClientRect(),s=stage.getBoundingClientRect();const ox=Math.max(0,Math.min(100,(pt[0]+s.left-r.left)/r.width*100)),oy=Math.max(0,Math.min(100,(pt[1]+s.top-r.top)/r.height*100));map.style.willChange='transform,opacity';gsap.fromTo(map,{opacity:1,scale:1},{opacity:0,scale:1.22,transformOrigin:ox.toFixed(1)+'% '+oy.toFixed(1)+'%',duration:1.5,ease:'power2.in'});}
 function unfoldMap(){gsap.killTweensOf(map);gsap.set(map,{clearProps:'opacity,transform,transformOrigin,willChange'});}
-function fitMap(){ if(small()){map.setAttribute('viewBox','-40 120 1120 760');map.setAttribute('preserveAspectRatio','xMidYMin meet');}
+function fitMap(){ if(small()){const W=map.clientWidth||innerWidth*.92,H=map.clientHeight||innerWidth*1.15,w=990,h=Math.round(w*H/W);map.setAttribute('viewBox','128 '+Math.round(468-h/2)+' '+w+' '+h);map.setAttribute('preserveAspectRatio','xMidYMid meet');}
  else{map.setAttribute('viewBox','-210 0 1600 900');map.setAttribute('preserveAspectRatio','xMidYMid slice');} }
 fitMap();
 function scr(p){const pt=map.createSVGPoint();pt.x=p[0];pt.y=p[1];const r=pt.matrixTransform(map.getScreenCTM()), s=stage.getBoundingClientRect();return [r.x-s.left,r.y-s.top];}

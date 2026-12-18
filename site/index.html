@@ -562,6 +562,37 @@ html.hudon #top span{opacity:0;transition:opacity .4s}
 .yp.sel button{background:var(--gold);color:var(--panel);border-color:var(--gold2)}
 @media (max-width:760px){#ycard .yv img{height:120px}}
 
+/* ---- header: no "prototype" caption ---- */
+#top>b+span{display:none!important}
+#arch,#archcap,#snd .sndi{display:none}
+@media (max-width:760px){
+ /* sound: just a speaker */
+ #snd{width:46px;height:46px;padding:0!important;justify-content:center;gap:0}
+ #snd i,#snd span{display:none!important}
+ #snd .sndi{display:block;width:22px;height:22px;color:var(--gold2)}
+ #snd .sndi .x{display:none}
+ #snd:not(.on) .sndi{color:rgba(var(--bone-rgb),.75)}
+ #snd:not(.on) .sndi .w{display:none}
+ #snd:not(.on) .sndi .x{display:inline}
+ /* empire map: an upright arch, the families written on the map, their lands lit from the start */
+ #mlist{display:none!important}
+ #mapwrap::before,#mapwrap::after{display:none!important}
+ #map{left:4vw!important;width:92vw!important;top:190px!important;height:min(122vw,calc(100svh - 270px))!important;-webkit-mask:none!important;mask:none!important;clip-path:inset(0 round 46vw 46vw 18px 18px);animation:none!important}
+ #arch{display:block;position:absolute;left:4vw;width:92vw;top:190px;height:min(122vw,calc(100svh - 270px));box-sizing:border-box;border:1px solid rgba(var(--gold-rgb),.6);border-radius:46vw 46vw 18px 18px;box-shadow:inset 0 0 50px rgba(30,22,10,.35),0 0 0 5px rgba(var(--gold-rgb),.07),0 18px 50px rgba(0,0,0,.5);pointer-events:none}
+ #archcap{display:block;position:absolute;left:0;right:0;top:calc(190px + min(122vw,calc(100svh - 270px)) - 62px);margin:0;text-align:center;font:600 11px var(--text);letter-spacing:.24em;text-transform:uppercase;color:#2e2416;pointer-events:none}
+ #archcap small{display:block;margin-top:5px;font:italic 400 13px var(--disp);letter-spacing:.02em;text-transform:none;color:#5a4a33}
+ #map .cart{display:none}
+ #map g.br .nm{display:inline;font-size:54px;stroke-width:8px}
+ #map g.br .pl{display:none}
+ #map g.br .dot{r:12px}
+ #map g.br circle[fill="transparent"]{r:70px}
+ #map g.br[data-k="les"] .nm{transform:translateY(80px)}
+ #map .rg{fill-opacity:.2;stroke-opacity:.9;stroke-width:3}
+ #map .rg.on{fill-opacity:.4}
+ #map .city{font-size:28px}
+ #map .land{font-size:34px}
+ #map .land.s{font-size:24px}
+}
 /* ---- empire map: family names stand out from the paper ---- */
 #map .br .nm{fill:#241a10;stroke:var(--mpaper);stroke-width:6px;stroke-linejoin:round;paint-order:stroke}
 #map .br .pl{fill:#3b2e1d;stroke:var(--mpaper);stroke-width:3.5px;stroke-linejoin:round;paint-order:stroke;font-weight:600}
@@ -649,7 +680,7 @@ window.__boot=new Promise(function(res){var t0=Date.now(),fin=false;
 <div id="bar"></div>
 <div id="top"><button id="restart" type="button">↺ Начало</button><b>Родословная</b><span>Прототип · вход</span><span id="lang" role="group" aria-label="Язык"><button type="button" data-l="ru">RU</button><button type="button" data-l="en">EN</button></span></div><p id="langnote" role="status" aria-live="polite"></p>
 <div id="fonts"><span>Шрифт</span><button type="button" data-f="4">Сахаров</button><button type="button" data-f="1">Noto Serif</button><button type="button" data-f="2">Spectral</button><button type="button" data-f="3">Inter Tight</button></div>
-<button id="snd" type="button" aria-pressed="false"><i></i><i></i><i></i><i></i><span>Включить звук</span></button>
+<button id="snd" type="button" aria-pressed="false" aria-label="Звук"><i></i><i></i><i></i><i></i><span>Включить звук</span><svg class="sndi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.2h3.8L12 5.2v13.6l-4.7-4H3.5z" fill="currentColor"/><path class="w" d="M15.4 8.6a4.8 4.8 0 0 1 0 6.8M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path class="x" d="M15.6 9.6l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
 <canvas id="dust"></canvas>
 <div id="grain"></div>
 
@@ -697,7 +728,7 @@ window.__boot=new Promise(function(res){var t0=Date.now(),fin=false;
    <figure class="fl" data-x="41" data-y="7" data-z="-1375" data-r="-6"><img data-gsrc="img/b4236.webp" alt=""></figure>
    <figure class="fl" data-x="-34" data-y="-10" data-z="-1200" data-r="9"><img data-gsrc="img/minei_sofia.webp" alt=""></figure>
   </div>
-  <div id="mapwrap"><svg id="map" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Старинная карта России с местами, откуда вышли ветви семьи"></svg></div>
+  <div id="mapwrap"><svg id="map" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Старинная карта России с местами, откуда вышли ветви семьи"></svg><div id="arch" aria-hidden="true"></div><p id="archcap" aria-hidden="true">Карта Российской империи<small>с указанием мест, откуда вышел род</small></p></div>
   <svg id="trail" aria-hidden="true"><clipPath id="tclip" clipPathUnits="userSpaceOnUse"><rect id="tclipr" x="-50" y="-60" width="99999" height="0"/></clipPath><g clip-path="url(#tclip)"><path id="trp" fill="none" stroke="#F0C783" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="3 11" filter="url(#rough)"/></g><path id="fly" fill="none" stroke="#F0C783" stroke-width="1.6" stroke-dasharray="2 9" stroke-linecap="round"/></svg>
   <div id="star"><i></i></div>
   <div id="quote"><div class="qbox"><p>«В бессонные ночи вспоминается все, чему была свидетельницей. Все пережитое мною хватит на несколько жизней, все прошло через мое сердце. Может справлюсь с задуманным, и из моих воспоминаний что-то получится…»</p><cite><span class="who">моя прабабушка</span> Елизавета Лейбович</cite></div></div>
@@ -716,7 +747,7 @@ window.__boot=new Promise(function(res){var t0=Date.now(),fin=false;
 <div id="lb" role="dialog" aria-label="Документ"><img alt=""><p></p><button type="button" aria-label="Закрыть">×</button></div>
 <section id="ymap" aria-label="Карта мест Лейбовичей">
  <div class="stage">
-  <div class="yhead"><p class="kick">Лейбовичи · история начинается в 1862 году</p><h2 class="serif">Енисейск и <em>золотая тайга</em></h2><p class="ysub">Нажмите на место, чтобы узнать, кто там жил. История начинается в Енисейске.</p></div>
+  <div class="yhead"><p class="kick">Лейбовичи</p><h2 class="serif">Енисейск и <em>золотая тайга</em></h2><p class="ysub">Нажмите на место, чтобы узнать, кто там жил. История начинается в Енисейске.</p></div>
   <div id="yplane"></div>
   <div id="ypins"></div>
   <div id="ycard" role="dialog" aria-live="polite"></div>

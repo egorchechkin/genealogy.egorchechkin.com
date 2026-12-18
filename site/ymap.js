@@ -121,7 +121,7 @@ const U={a:1,s:1};window.__yG=1;
 window.__yUnfold=()=>{target=1;if(RM)return;p=0;gsap.fromTo(U,{a:0,s:.93},{a:1,s:1,duration:1.7,ease:'power3.out'});window.__yG=0;gsap.to(window,{__yG:1,duration:2.2,delay:.7,ease:'power1.out'});};
 let cam=null;
 function camera(){const e=cl(p/.55),k=1-Math.pow(1-e,3),bz=(-16+mx*5+(1-k)*14)*Math.PI/180,ax=(k*56-my*4*k)*Math.PI/180;
- return {S:s*(.72+k*.38),Cx:W/2,Cy:H*(PHONE?.60:.62)-90*k,ca:Math.cos(ax),sa:Math.sin(ax),d:1500,ox:W/2,oy:H*.38,cz:Math.cos(bz),sz:Math.sin(bz),k};}
+ return {S:s*(.72+k*.38),Cx:W/2,Cy:H*(PHONE?.67:.62)-90*k,ca:Math.cos(ax),sa:Math.sin(ax),d:1500,ox:W/2,oy:H*.38,cz:Math.cos(bz),sz:Math.sin(bz),k};}
 /* plane point (x,y) -> stage pixels */
 function proj(c,x,y){let qx=x-800,qy=y-500;const rx=qx*c.cz-qy*c.sz,ry=qx*c.sz+qy*c.cz;
  const X=c.Cx+c.S*rx,Y=c.Cy+c.S*ry*c.ca,Z=c.S*ry*c.sa,w=1-Z/c.d;return [c.ox+(X-c.ox)/w,c.oy+(Y-c.oy)/w];}
@@ -230,7 +230,7 @@ function dissolve(to,i){if(busy)return;const t=document.getElementById(to==='yen
  const ss=stage.style;ss.position='fixed';ss.left=ss.top='0';ss.width='100%';ss.height='100vh';ss.height='100svh';ss.zIndex='60';ss.opacity='1';ss.transformOrigin=pt[0].toFixed(0)+'px '+pt[1].toFixed(0)+'px';
  const y=to==='yen'?t.getBoundingClientRect().top+scrollY:t.getBoundingClientRect().top+scrollY+(to==='gold'?innerHeight*.3:innerHeight*.12);
  requestAnimationFrame(()=>{scrollTo(0,y);window.ScrollTrigger&&ScrollTrigger.update();
-  if(to==='yen'&&window.playIntro)setTimeout(window.playIntro,500);
+  if(to==='yen'){if(!RM)gsap.fromTo(t,{opacity:0},{opacity:1,duration:1.9,delay:.2,ease:'power1.inOut',clearProps:'opacity'});if(window.playIntro)setTimeout(window.playIntro,500);}
   gsap.timeline({onComplete:()=>{gsap.set(stage,{clearProps:'all'});busy=false;need=true;}})
    .to(stage,{scale:RM?1:1.35,duration:1.6,ease:'power2.in'},0).to(stage,{opacity:0,duration:1.25,ease:'power1.inOut'},.3);});}
 window.__yGo=dissolve;
