@@ -41,7 +41,7 @@ kids.forEach(b=>{const i=+b.dataset.k;b.addEventListener('pointerenter',()=>show
 $('.side').forEach(s=>s.querySelector('.sideb').addEventListener('click',()=>s.classList.toggle('on')));
 /* documents drift sideways while scrolling */
 if(window.gsap&&window.ScrollTrigger&&innerWidth>760&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
- $('.sc.s2 .docs').forEach((d,i)=>gsap.fromTo(d,{x:i%2?60:-60},{x:i%2?-40:40,ease:'none',scrollTrigger:{trigger:d,start:'top bottom',end:'bottom top',scrub:.8}}));
+ $('.sc.s2 .docs').forEach((d,i)=>gsap.from(d,{x:i%2?60:-60,duration:1.8,ease:'power3.out',scrollTrigger:{trigger:d,start:'top 90%',toggleActions:'play none none none'}}));
  $('.att b').forEach(b=>gsap.from(b,{textContent:0,duration:1.2,snap:{textContent:1},scrollTrigger:{trigger:b,start:'top 85%'}}));
  $('.sons div').forEach((d,i)=>gsap.from(d,{opacity:0,y:40,duration:.9,delay:i*.25,scrollTrigger:{trigger:d,start:'top 88%'}}));
 }

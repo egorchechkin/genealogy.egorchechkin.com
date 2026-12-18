@@ -24,7 +24,7 @@ $('.rv').forEach(el=>{
   // gradient text inside clipped words: move gradient to inner spans
   $('em .w>span',el).forEach(s=>{s.style.cssText+='background:inherit;-webkit-background-clip:text;background-clip:text;color:transparent';});
   $('em',el).forEach(e=>{$('.w',e).forEach(w=>w.style.background='inherit');});
-  {const H=/^H/.test(el.tagName),ws=$('.w>span',el);const BL=H&&innerWidth>760;gsap.fromTo(ws,BL?{opacity:0,filter:'blur(10px)'}:{opacity:0},Object.assign({y:0,opacity:1,duration:H?1.35:1.1,ease:'power4.out',stagger:H?.05:Math.min(.035,.9/Math.max(1,ws.length)),scrollTrigger:{trigger:el,start:'top 82%',toggleActions:'play none none reverse'}},BL?{filter:'blur(0px)',clearProps:'filter'}:{}));}
+  {const H=/^H/.test(el.tagName),ws=$('.w>span',el);const BL=H&&innerWidth>760;gsap.fromTo(ws,BL?{opacity:0,filter:'blur(10px)'}:{opacity:0},Object.assign({y:0,opacity:1,duration:H?1.35:1.1,ease:'power4.out',stagger:H?.05:Math.min(.035,.9/Math.max(1,ws.length)),scrollTrigger:{trigger:el,start:'top 82%',toggleActions:'play none none none'}},BL?{filter:'blur(0px)',clearProps:'filter'}:{}));}
 });
 if(RM) $('.w>span').forEach(s=>s.style.transform='none');
 
@@ -46,12 +46,11 @@ $('.ph').forEach(ph=>{
   const fr=ph.querySelector('.fr'), img=ph.querySelector('img'), cap=ph.querySelector('figcaption');
   const rot=parseFloat(ph.dataset.rot||0);
   gsap.set(ph,{rotate:rot*2.2});
-  const tl=gsap.timeline({scrollTrigger:{trigger:ph,start:'top 80%',toggleActions:'play none none reverse'}});
+  const tl=gsap.timeline({scrollTrigger:{trigger:ph,start:'top 80%',toggleActions:'play none none none'}});
   tl.to(fr,{clipPath:'inset(0% 0 0 0)',duration:1.5,ease:'power3.inOut'})
     .to(img,{scale:1,filter:'blur(0px) brightness(1) sepia(.25)',duration:2.4,ease:'power2.out'},0)
     .to(ph,{rotate:rot,duration:2.2,ease:'power3.out'},0)
     .to(cap,{opacity:1,duration:1},1.1);
-  if(innerWidth>760) gsap.to(ph,{yPercent:parseFloat(ph.dataset.par||-10),ease:'none',scrollTrigger:{trigger:ph,start:'top bottom',end:'bottom top',scrub:.8}});
   ph.addEventListener('pointermove',e=>{const r=ph.getBoundingClientRect();
     const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
     gsap.to(fr,{rotateY:x*10,rotateX:-y*10,transformPerspective:700,duration:.5});});
@@ -60,9 +59,8 @@ $('.ph').forEach(ph=>{
 
 /* ---------- giant words drift sideways, backgrounds drift ---------- */
 $('.yr').forEach(y=>{const x=parseFloat(y.dataset.x||15);
-  gsap.fromTo(y,{xPercent:x},{xPercent:-x,ease:'none',scrollTrigger:{trigger:y.parentNode,start:'top bottom',end:'bottom top',scrub:.9}});});
-$('.bgimg[data-par]').forEach(b=>gsap.fromTo(b,{yPercent:-parseFloat(b.dataset.par)/2,scale:1.08},{yPercent:parseFloat(b.dataset.par)/2,scale:1.2,ease:'none',
-  scrollTrigger:{trigger:b.parentNode,start:'top bottom',end:'bottom top',scrub:true}}));
+  gsap.from(y,{xPercent:x*.6,duration:2.6,ease:'power3.out',scrollTrigger:{trigger:y.parentNode,start:'top 85%',toggleActions:'play none none none'}});});
+$('.bgimg[data-par]').forEach(b=>gsap.set(b,{scale:1.12}));
 $('.sc[data-bg]').forEach(s=>ScrollTrigger.create({trigger:s,start:'top 55%',end:'bottom 55%',
   onToggle:self=>{if(self.isActive) gsap.to(document.documentElement,{'--bg':s.dataset.bg,duration:1.4});}}));
 gsap.to('#bar',{scaleX:1,ease:'none',scrollTrigger:{trigger:story,start:'top top',end:'bottom bottom',scrub:.3}});
@@ -72,9 +70,9 @@ gsap.to('#bar',{scaleX:1,ease:'none',scrollTrigger:{trigger:story,start:'top top
   const sec=document.getElementById('gold'), track=sec.querySelector('.track');
   const tw=gsap.to(track,{x:()=>-(track.scrollWidth-innerWidth),ease:'none',
     scrollTrigger:{trigger:sec,start:'top top',end:'bottom bottom',scrub:.7,invalidateOnRefresh:true}});
-  $('.prk',sec).forEach(el=>gsap.from(el,{opacity:0,y:22,duration:.8,ease:'power2.out',scrollTrigger:{trigger:el,containerAnimation:tw,start:'left 82%',toggleActions:'play none none reverse'}}));
+  $('.prk',sec).forEach(el=>gsap.from(el,{opacity:0,y:22,duration:.8,ease:'power2.out',scrollTrigger:{trigger:el,containerAnimation:tw,start:'left 82%',toggleActions:'play none none none'}}));
   $('.river .rl,.river .rw,.river .rt',sec).forEach(pth=>{const L=pth.getTotalLength();pth.style.strokeDasharray=L;pth.style.strokeDashoffset=L;
-    gsap.to(pth,{strokeDashoffset:0,ease:'none',scrollTrigger:{trigger:pth.closest('.river'),containerAnimation:tw,start:'left 95%',end:'right 85%',scrub:true}});});
+    gsap.to(pth,{strokeDashoffset:0,duration:3.2,ease:'power1.inOut',scrollTrigger:{trigger:pth.closest('.river'),containerAnimation:tw,start:'left 95%',toggleActions:'play none none none'}});});
   $('.pic img',sec).forEach(i=>gsap.fromTo(i,{xPercent:-12},{xPercent:0,ease:'none',scrollTrigger:{trigger:sec,start:'top top',end:'bottom bottom',scrub:true}}));
   // hand-drawn taiga
   const svg=document.getElementById('trees'); const W=1600,H=400; svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.setAttribute('preserveAspectRatio','xMidYMax slice');
@@ -88,8 +86,8 @@ gsap.to('#bar',{scaleX:1,ease:'none',scrollTrigger:{trigger:story,start:'top top
   d.forEach(p=>{const e=document.createElementNS('http://www.w3.org/2000/svg','path');
     e.setAttribute('d',p);e.setAttribute('fill','none');e.setAttribute('stroke','#6B6255');e.setAttribute('stroke-width','1.3');e.setAttribute('stroke-linecap','round');
     svg.appendChild(e);const L=e.getTotalLength();e.style.strokeDasharray=L;e.style.strokeDashoffset=L;});
-  gsap.to($('path',svg),{strokeDashoffset:0,ease:'none',stagger:{each:.02},
-    scrollTrigger:{trigger:sec,start:'top 60%',end:'60% bottom',scrub:.8}});
+  gsap.to($('path',svg),{strokeDashoffset:0,duration:1.4,ease:'power2.out',stagger:{each:.012},
+    scrollTrigger:{trigger:sec,start:'top 60%',toggleActions:'play none none none'}});
   gsap.to(svg,{xPercent:-6,ease:'none',scrollTrigger:{trigger:sec,start:'top top',end:'bottom bottom',scrub:true}});
 })();
 
@@ -144,7 +142,7 @@ function build(force){
   /* drawn once, then only revealed: rebuild only when the page geometry really changed */
   const key=story.offsetWidth+'x'+story.offsetHeight+'x'+innerHeight+'x'+(document.body.classList.contains('locked')?1:0);
   if(force!==true&&key===builtKey) {sTop=story.getBoundingClientRect().top+scrollY; return;} builtKey=key;
-  gPaths.innerHTML='';gDots.innerHTML='';$('.lab').forEach(l=>l.remove());lut=[];marks=[];
+  gPaths.innerHTML='';gDots.innerHTML='';if(typeof hiY!=='undefined')hiY=0;window.__sL=null;$('.lab').forEach(l=>l.remove());lut=[];marks=[];
   sTop=story.getBoundingClientRect().top+scrollY;
   const W=story.offsetWidth,H=story.offsetHeight,ih=innerHeight,wide=innerWidth>760;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
   let nodes=$('.node.main').filter(n=>!n.closest('#gold')).map(n=>({el:n,...pos(n),dash:!!n.dataset.dash}));
@@ -222,10 +220,10 @@ function build(force){
   const bottom=Math.max(maxY,...marks.map(m=>m.y))+ih*.4; maxY=Math.max(maxY,bottom);
 }
 /* ---- gold chapter: the thread turns right, joins the river through the mines, leaves it and goes down ---- */
-let gActive=null, G=null, gRev=0;
+let gActive=null, G=null, gRev=0, gHi=0;
 function buildGold(W,ih,wide){
   const sec=document.getElementById('gold'); if(!sec) return; const track=sec.querySelector('.track'), pin=sec.querySelector('.pin');
-  if(G&&G.svg) G.svg.remove(); G=null; if(!track||!track.offsetWidth) return;
+  if(G&&G.svg) G.svg.remove(); G=null; gHi=0; if(!track||!track.offsetWidth) return;
   const tl=track.getBoundingClientRect(), rel=el=>{const r=el.getBoundingClientRect();return {l:r.left-tl.left,t:r.top-tl.top,r:r.right-tl.left,b:r.bottom-tl.top};};
   const sw=track.scrollWidth, H=pin.offsetHeight, rsvg=sec.querySelector('.river svg'); if(!rsvg) return;
   const rv=rel(rsvg), sx=(rv.r-rv.l)/1600, sy=(rv.b-rv.t)/260, M=(x,y)=>({x:rv.l+x*sx,y:rv.t+y*sy});
@@ -273,7 +271,7 @@ function goldFrame(){
   if(!G) return null;
   const pr=G.pin.getBoundingClientRect(), tx=gsap.getProperty(G.track,'x')||0, fy=innerHeight*.56-pr.top, L=G.L;
   let i=0; for(;i<L.length;i++){const p=L[i]; if(p.ph==='y'?p.y>fy:p.x+tx>G.F) break;}
-  const want=i?L[i-1].l:(fy>0?Math.min(fy,L[0].l):0), was=gRev;
+  const want=gHi=Math.max(gHi,i?L[i-1].l:(fy>0?Math.min(fy,L[0].l):0)), was=gRev;
   gRev+=(want-gRev)*(RM?1:.2); if(Math.abs(want-gRev)<.5) gRev=want;
   G.line.style.strokeDashoffset=G.glow.style.strokeDashoffset=G.len-gRev;
   let k=0; while(k<L.length-1&&L[k].l<gRev) k++; const p=L[k];
@@ -284,18 +282,18 @@ function goldFrame(){
 }
 function xAt(y){ if(y<=lut[0][0]) return lut[0][1]; let lo=0,hi=lut.length-1; if(y>=lut[hi][0]) return lut[hi][1];
   while(hi-lo>1){const m=(lo+hi)>>1; if(lut[m][0]<y) lo=m; else hi=m;} const a=lut[lo],b=lut[hi],t=(y-a[0])/((b[0]-a[0])||1); return a[1]+(b[1]-a[1])*t; }
-let cur=0, tipV={x:0,y:0,sp:0}, endTip=0;
+let cur=0, tipV={x:0,y:0,sp:0}, endTip=0, hiY=0;
 function frame(){
-  const target=Math.max(firstY, Math.min(scrollY-sTop+innerHeight*.56, maxY));
+  const target=hiY=Math.max(firstY, hiY, Math.min(scrollY-sTop+innerHeight*.56, maxY));
   const prev=cur; cur += (target-cur)*(RM?1:.12);
   /* nothing moves: skip the writes (they repaint the long svg) and the layout reads */
   if(Math.abs(cur-prev)<.05&&Math.abs(target-cur)<.05&&!(gActive&&cur>gActive[0]-innerHeight&&cur<gActive[1]+innerHeight)){tipV.sp=0;requestAnimationFrame(frame);return;}
   clipr.setAttribute('height',cur+3);
   const ty=Math.min(cur,lut[lut.length-1][0]), x=xAt(ty);
   tip.setAttribute('cx',x);tip.setAttribute('cy',ty);tipg.setAttribute('cx',x);tipg.setAttribute('cy',ty);
-  tipV={x:x+story.getBoundingClientRect().left,y:ty+sTop-scrollY,sp:Math.abs(cur-prev)};
+  tipV={x:x+(window.__sL==null?(window.__sL=story.getBoundingClientRect().left):window.__sL),y:ty+sTop-scrollY,sp:Math.abs(cur-prev)};
   const inG=gActive&&cur>gActive[0]+2&&cur<gActive[1]-2; tip.style.opacity=tipg.style.opacity=inG?0:'';
-  const gt=goldFrame(); if(gt) tipV=gt; else if(inG) tipV={x:-99,y:-99,sp:0};
+  const gt=(gActive&&cur>gActive[0]-innerHeight&&cur<gActive[1]+innerHeight)?goldFrame():null; if(gt) tipV=gt; else if(inG) tipV={x:-99,y:-99,sp:0};
   marks.forEach(m=>{const v=cur>=m.y-4; if(v!==m.on){m.on=v;m.show(v);}});
   requestAnimationFrame(frame);
 }
@@ -312,13 +310,14 @@ if(window.ResizeObserver){let ro,lh=0;new ResizeObserver(()=>{const hh=story.off
   const c=document.getElementById('dust'),x=c.getContext('2d');let W,H,D=innerWidth<760?1:Math.min(devicePixelRatio||1,2);
   const fit=()=>{W=c.width=innerWidth*D;H=c.height=innerHeight*D;};fit();addEventListener('resize',fit);
   const P=[];for(let i=0;i<(innerWidth<760?30:70);i++)P.push({x:Math.random(),y:Math.random(),z:.3+Math.random(),a:Math.random()*6.28,amb:true});
-  let ly=scrollY;
+  let ly=scrollY;const AMB=P.length;let fr=0,lf=0;
   function tick(){
-    x.clearRect(0,0,W,H);const dy=scrollY-ly;ly=scrollY;
+    fr++;if(scrollY===ly&&tipV.sp<3&&P.length<=AMB&&fr%3){requestAnimationFrame(tick);return;}
+    const st=fr-lf;lf=fr;x.clearRect(0,0,W,H);const dy=scrollY-ly;ly=scrollY;
     const n=Math.min(6,Math.floor(tipV.sp/3));
     for(let i=0;i<n;i++)P.push({px:tipV.x*D,py:tipV.y*D,vx:(Math.random()-.5)*2.4*D,vy:(Math.random()-1)*1.6*D,life:1,r:(.6+Math.random()*1.8)*D});
     for(let i=P.length-1;i>=0;i--){const p=P[i];
-      if(p.amb){p.a+=.004;p.y-=(.00035*p.z)+dy*.00018*p.z;p.x+=Math.sin(p.a)*.0003;if(p.y<-.02)p.y=1.02;if(p.y>1.02)p.y=-.02;
+      if(p.amb){p.a+=.004*st;p.y-=(.00035*p.z)*st+dy*.00018*p.z;p.x+=Math.sin(p.a)*.0003*st;if(p.y<-.02)p.y=1.02;if(p.y>1.02)p.y=-.02;
         x.globalAlpha=.16+.3*Math.abs(Math.sin(p.a*3));x.fillStyle='#EFCB90';x.beginPath();x.arc(p.x*W,p.y*H,p.z*1.3*D,0,6.28);x.fill();}
       else{p.life-=.016;p.px+=p.vx;p.py+=p.vy-dy*D*.5;p.vy+=.03*D;if(p.life<=0){P.splice(i,1);continue;}
         x.globalAlpha=p.life;x.fillStyle=p.life>.6?'#FFF1DA':'#E9B464';x.beginPath();x.arc(p.px,p.py,p.r*p.life,0,6.28);x.fill();}
