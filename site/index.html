@@ -566,6 +566,14 @@ html.hudon #top span{opacity:0;transition:opacity .4s}
 #top>b+span{display:none!important}
 #arch,#archcap,#snd .sndi{display:none}
 @media (max-width:760px){
+ /* "skip" sits in the header row, level with "Начало" */
+ #skip{top:18px!important;right:12px!important;height:34px;padding:0 14px;font-size:11px}
+ @media (max-width:380px){#top{padding-left:14px!important}#top b{margin-left:12px;letter-spacing:.1em}#skip{padding:0 11px;letter-spacing:.1em}}
+ @media (max-width:340px){#top b{margin-left:10px;letter-spacing:.05em;font-size:12px}#skip{padding:0 9px;letter-spacing:.05em;font-size:10px}}
+ /* the hint wraps on a phone: room between the lines, so the gold underline does not strike the next one */
+ #pick>span{display:block;line-height:2.25}
+ #pick .hw{line-height:1.25}
+ #pick .hw:after{bottom:-4px!important}
  /* sound: just a speaker */
  #snd{width:46px;height:46px;padding:0!important;justify-content:center;gap:0}
  #snd i,#snd span{display:none!important}
