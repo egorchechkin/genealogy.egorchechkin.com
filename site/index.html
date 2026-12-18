@@ -589,6 +589,7 @@ html.hudon #top span{opacity:0;transition:opacity .4s}
 #quote .qbox{display:flex;flex-direction:column;align-items:center;max-width:100%}
 #quote cite{align-self:flex-end;margin-top:26px;padding-right:.3em;font:italic 300 clamp(17px,1.45vw,23px) 'Praho Pro','Spectral',Georgia,serif!important;letter-spacing:.01em!important;text-transform:none!important;color:var(--gold2)!important}
 #quote cite::before{content:'— ';opacity:.6}
+#quote cite .who{font-size:.72em;letter-spacing:.04em;opacity:.72;margin-right:.15em}
 /* ---- the corridor: city names a little smaller and clearer ---- */
 .fl.w{font-size:clamp(56px,8.6vw,150px)!important;color:rgba(var(--gold-rgb),.07)!important;-webkit-text-stroke:1.2px rgba(var(--gold-rgb),.72)!important;text-shadow:0 0 34px rgba(var(--gold-rgb),.22)}
 @media (max-width:760px){.fl.w{font-size:11vw!important}}
@@ -699,7 +700,7 @@ window.__boot=new Promise(function(res){var t0=Date.now(),fin=false;
   <div id="mapwrap"><svg id="map" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Старинная карта России с местами, откуда вышли ветви семьи"></svg></div>
   <svg id="trail" aria-hidden="true"><clipPath id="tclip" clipPathUnits="userSpaceOnUse"><rect id="tclipr" x="-50" y="-60" width="99999" height="0"/></clipPath><g clip-path="url(#tclip)"><path id="trp" fill="none" stroke="#F0C783" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="3 11" filter="url(#rough)"/></g><path id="fly" fill="none" stroke="#F0C783" stroke-width="1.6" stroke-dasharray="2 9" stroke-linecap="round"/></svg>
   <div id="star"><i></i></div>
-  <div id="quote"><div class="qbox"><p>«В бессонные ночи вспоминается все, чему была свидетельницей. Все пережитое мною хватит на несколько жизней, все прошло через мое сердце. Может справлюсь с задуманным, и из моих воспоминаний что-то получится…»</p><cite>Елизавета Л.</cite></div></div>
+  <div id="quote"><div class="qbox"><p>«В бессонные ночи вспоминается все, чему была свидетельницей. Все пережитое мною хватит на несколько жизней, все прошло через мое сердце. Может справлюсь с задуманным, и из моих воспоминаний что-то получится…»</p><cite><span class="who">моя прабабушка</span> Елизавета Лейбович</cite></div></div>
   <button id="skip" type="button">Пропустить</button>
   <div id="era"><b>1862 год</b><span>Енисейская губерния · Сибирь</span><i>Лейбовичи</i></div>
   <div id="mlist"></div>
