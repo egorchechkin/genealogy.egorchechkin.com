@@ -546,6 +546,14 @@ html.hudon #top span{opacity:0;transition:opacity .4s}
 @media (prefers-reduced-motion:reduce){#snd::after,.sideb::after{animation:none!important}}
 /* the hidden transition screen does not keep its spark running */
 #memo:not(.on) *{animation-play-state:paused!important}
+
+#ymap{height:140vh!important}
+#yplane{left:0!important;top:0!important;width:100%!important;height:100%!important;transform:none!important;opacity:1!important;will-change:auto!important;transform-style:flat!important;pointer-events:none}
+#yplane::before,#yplane::after{content:none!important}
+#yplane canvas.ygl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.yp.pul button::after{content:'';position:absolute;inset:-7px;border-radius:17px;border:1px solid rgba(var(--gold-rgb),.85);opacity:0;animation:yPul 2.6s ease-out infinite;pointer-events:none}
+@keyframes yPul{0%{opacity:.9;transform:scale(.97)}100%{opacity:0;transform:scale(1.2)}}
+@media (prefers-reduced-motion:reduce){.yp.pul button::after{animation:none}}
 </style>
 <link rel="preload" href="fonts/tsars-a-light.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/tsars-a-regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -634,12 +642,12 @@ window.__boot=new Promise(function(res){var t0=Date.now(),fin=false;
 <div id="lb" role="dialog" aria-label="Документ"><img alt=""><p></p><button type="button" aria-label="Закрыть">×</button></div>
 <section id="ymap" aria-label="Карта мест Лейбовичей">
  <div class="stage">
-  <div class="yhead"><p class="kick">Лейбовичи · история начинается в 1862 году</p><h2 class="serif">Енисейск и <em>золотая тайга</em></h2><p class="ysub">Наведите на место, чтобы узнать о нём, или двигайте воспоминание вниз: оно пойдёт дальше.</p></div>
+  <div class="yhead"><p class="kick">Лейбовичи · история начинается в 1862 году</p><h2 class="serif">Енисейск и <em>золотая тайга</em></h2><p class="ysub">Наведите на место, чтобы узнать о нём. Нажмите на Енисейск: с него начинается история.</p></div>
   <div id="yplane"></div>
   <div id="ypins"></div>
   <div id="ycard" role="dialog" aria-live="polite"></div>
   <p class="ynote">Основа: карта «О золотых промыслах Восточной Сибири», Горный журнал, 1844</p>
-  <p class="ydown">Двигайте <span class="hw">воспоминание</span> вниз ↓</p>
+  <p class="ydown">или листайте <span class="hw">вниз</span> ↓</p>
  </div>
 </section>
 

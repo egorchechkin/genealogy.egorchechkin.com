@@ -272,7 +272,7 @@ function goldFrame(){
   const pr=G.pin.getBoundingClientRect(), tx=gsap.getProperty(G.track,'x')||0, fy=innerHeight*.56-pr.top, L=G.L;
   let i=0; for(;i<L.length;i++){const p=L[i]; if(p.ph==='y'?p.y>fy:p.x+tx>G.F) break;}
   const want=gHi=Math.max(gHi,i?L[i-1].l:(fy>0?Math.min(fy,L[0].l):0)), was=gRev;
-  gRev+=(want-gRev)*(RM?1:.2); if(Math.abs(want-gRev)<.5) gRev=want;
+  {const sp=Math.abs(tx-(G.ptx??tx))+Math.abs(fy-(G.pfy??fy));G.ptx=tx;G.pfy=fy;G.v=(G.v||0)*.8+sp*.2;const cap=Math.max(7,G.v*1.7),st=(want-gRev)*(RM?1:.2);gRev+=RM?st:Math.max(-cap,Math.min(cap,st));} if(Math.abs(want-gRev)<.5) gRev=want;
   G.line.style.strokeDashoffset=G.glow.style.strokeDashoffset=G.len-gRev;
   let k=0; while(k<L.length-1&&L[k].l<gRev) k++; const p=L[k];
   const on=gRev>1&&gRev<G.len-2&&pr.top<innerHeight&&pr.bottom>0;
