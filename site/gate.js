@@ -33,9 +33,9 @@ h+=`<g class="cart" transform="translate(500,715)" text-anchor="middle"><title>�
 <g class="od"><text y="-14" style="font-size:22px;letter-spacing:.16em">КАРТА РОССІЙСКОЙ ИМПЕРІИ</text><text y="14" style="font-size:16px;font-style:italic">съ показаніемъ мѣстъ, откуда вышелъ родъ</text></g><g class="nw"><text y="-14" style="font-size:22px;letter-spacing:.16em">КАРТА РОССИЙСКОЙ ИМПЕРИИ</text><text y="14" style="font-size:16px;font-style:italic">с указанием мест, откуда вышел род</text></g></g>`;
 h+=`<g transform="translate(1120,300)" stroke="#3C3730" fill="none" opacity=".8"><circle r="34"/><circle r="26" stroke-width=".5"/><path d="M0,-46 L7,0 L0,46 L-7,0Z M-46,0 L0,-7 L46,0 L0,7Z" fill="#D5CBB4"/><path d="M0,-46 L7,0 L-7,0Z" fill="#3C3730"/><text y="-52" text-anchor="middle" stroke="none" style="font-size:15px">С</text></g>`;
 BR.forEach(B=>{const [x,y]=B.p;
- h+=`<g class="br" data-k="${B.k}" tabindex="0" role="button" aria-label="${B.nm}"><line x1="${x}" y1="${y}" x2="${x+B.dx*.8}" y2="${y+B.dy*.6}" stroke="#3C3730" stroke-width=".7"/>
+ h+=`<g class="br" data-k="${B.k}" style="transform-origin:${x}px ${y}px;--i:${BR.indexOf(B)}" tabindex="0" role="button" aria-label="${B.nm}"><line x1="${x}" y1="${y}" x2="${x+B.dx*.8}" y2="${y+B.dy*.6}" stroke="#3C3730" stroke-width=".7"/>
  <text class="nm" x="${x+B.dx}" y="${y+B.dy}" text-anchor="${B.a}">${B.nm}</text><text class="pl" x="${x+B.dx}" y="${y+B.dy+17}" text-anchor="${B.a}">${B.pl}</text>
- <circle class="dot" cx="${x}" cy="${y}" r="5.5"/><circle cx="${x}" cy="${y}" r="26" fill="transparent"/></g>`;});
+ <circle class="rp" cx="${x}" cy="${y}" r="6"/><circle class="dot" cx="${x}" cy="${y}" r="5.5"/><circle cx="${x}" cy="${y}" r="26" fill="transparent"/></g>`;});
 {let sd=7;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647,D=100,pts=[];let tr='';
  for(let j=0;j<=9;j++){pts.push([]);for(let i=0;i<=16;i++)pts[j].push([i*D+(rn()-.5)*44,j*D+(rn()-.5)*44]);}
  const t3=(a,b,c)=>{const x=(a[0]+b[0]+c[0])/3,y=(a[1]+b[1]+c[1])/3;tr+=`<polygon data-x="${x.toFixed(0)}" data-y="${y.toFixed(0)}" points="${a.map(v=>v.toFixed(0))} ${b.map(v=>v.toFixed(0))} ${c.map(v=>v.toFixed(0))}" style="transform-origin:${x.toFixed(0)}px ${y.toFixed(0)}px"/>`;};
@@ -112,7 +112,7 @@ let hov=null,last=null,Pg=0,p=0,mx=0,my=0,tx=0,ty=0,sel=null,busy=false,S={zoom:
 ScrollTrigger.create({trigger:gate,start:'top top',end:'bottom bottom',onUpdate:s=>Pg=s.progress});
 addEventListener('pointermove',e=>{tx=e.clientX/innerWidth*2-1;ty=e.clientY/innerHeight*2-1;},{passive:true});
 function setRegion(k){$('.rg',map).forEach(r=>r.classList.toggle('on',!!k&&r.id==='rg-'+k));}
-function show(B){ $('.br',map).forEach(g=>g.classList.toggle('on',!!B&&g.dataset.k===B.k)); map.classList.toggle('dim',!!B);
+function show(B){ $('.br',map).forEach(g=>g.classList.toggle('on',!!B&&g.dataset.k===B.k)); map.classList.toggle('dim',!!B&&(hov===B||busy));
  setRegion(B&&B.rg); 
  document.getElementById('podway').setAttribute('opacity',B&&(B.k==='pod')?1:0); }
 function clear(){last=null;sel=null;S.flown=false;fly.setAttribute('d','');star.classList.remove('onmap');show(null);gsap.to(soon,{opacity:0,y:20,duration:.3});}
@@ -130,7 +130,7 @@ function render(){
   wrap.style.opacity=cl(m*2.4); wrap.style.visibility=m<=0?'hidden':'visible';
   wrap.style.transformOrigin=S.zoom>1?`${S.ox}px ${S.oy}px`:'50% 50%';
   wrap.style.transform=`translateY(${k*40}%) rotateX(${k*66}deg) rotateY(${mx*2.5*k}deg) scale(${(1+k*.8)*S.zoom})`;
-  map.classList.toggle('ready',ready); mlist.classList.toggle('ready',ready); pick.style.opacity=ready?1:0; ghint.style.opacity=QG.h*(1-cl((p-.17)/.08)); skip.style.opacity=ready?0:1; skip.style.pointerEvents=ready?'none':'auto';
+  if(ready&&!S.rt)S.rt=performance.now();if(!ready){S.rt=0;S.ok=false;}const pk=ready&&(RM||performance.now()-S.rt>2500);if(pk)S.ok=true;map.classList.toggle('ready',ready); mlist.classList.toggle('ready',ready); pick.style.opacity=pk?1:0;{const C=pk?(hov||last):null;if(C!==S.pc){S.pc=C;pick.classList.toggle('has',!!C);if(C)pickb.innerHTML='<b>'+C.nm+'</b><span class=md>'+C.md+'</span><em>'+(C.ready?'Нажмите, чтобы войти в историю':'Страница этой ветви ещё не собрана, первой открыта история Лейбовичей')+'</em>';}} ghint.style.opacity=QG.h*(1-cl((p-.17)/.08)); skip.style.opacity=ready?0:1; skip.style.pointerEvents=ready?'none':'auto';
   if(!ready&&S.flown&&!busy) clear();
   const q=cl(p/.52), tf=1-cl((p-.58)/.16), nq=q*DOTS.length; for(let i=0;i<DOTS.length;i++){const o=i<nq?tf*(.35+.65*cl(1-(nq-i)/60)):0; if(DOTS[i]._o!==o){DOTS[i]._o=o;DOTS[i].style.opacity=o;}}
   if(!busy){let t; if(!ready)last=null; const H=ready?(hov||(S.flown&&sel)||last||null):null;
@@ -147,7 +147,7 @@ requestAnimationFrame(render);
 
 /* ---------- choosing a branch ---------- */
 function choose(B){
- if(busy||p<.86) return; busy=true; hov=null; sel=B; show(B); gsap.to(soon,{opacity:0,y:20,duration:.2});
+ if(busy||p<.86||!S.ok) return; if(!B.ready){last=B;show(B);pick.classList.remove('tap');void pick.offsetWidth;pick.classList.add('tap');return;} busy=true; hov=null; sel=B; show(B); gsap.to(soon,{opacity:0,y:20,duration:.2});
  const t=scr(B.p), a=[S.sx,S.sy], c=[(a[0]+t[0])/2,(a[1]+t[1])/2-Math.max(90,Math.hypot(t[0]-a[0],t[1]-a[1])*.35)];
  fly.setAttribute('d',`M${a[0]},${a[1]} Q${c[0]},${c[1]} ${t[0]},${t[1]}`); fly.style.opacity=1;
  const o={t:0};
@@ -190,15 +190,15 @@ $('.br',map).forEach(g=>{const B=BR.find(b=>b.k===g.dataset.k);
  g.addEventListener('click',()=>choose(B));
  g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(B);}});
  g.addEventListener('pointerenter',()=>{if(!busy&&p>.86){hov=B;last=B;show(B);}});
- g.addEventListener('pointerleave',()=>{if(hov===B)hov=null;if(!busy) show(sel);});});
+ g.addEventListener('pointerleave',()=>{if(hov===B)hov=null;if(!busy) show(sel||last);});});
 $('.rg',map).forEach(r=>{const bs=BR.filter(b=>'rg-'+b.rg===r.id);if(bs.length!==1)return;const B=bs[0];r.style.pointerEvents='all';r.style.cursor='pointer';
  r.addEventListener('click',()=>choose(B));
  r.addEventListener('pointerenter',()=>{if(!busy&&p>.86){hov=B;last=B;show(B);}});
- r.addEventListener('pointerleave',()=>{if(hov===B)hov=null;if(!busy) show(sel);});});
+ r.addEventListener('pointerleave',()=>{if(hov===B)hov=null;if(!busy) show(sel||last);});});
 
 const mlist=document.getElementById('mlist');
-BR.forEach(B=>{const b=document.createElement('button');b.type='button';b.innerHTML=`<b>${B.nm}</b><span>${B.pl}</span>`;b.dataset.k=B.k;
- b.addEventListener('click',()=>{if(busy||p<.86)return;$('button',mlist).forEach(x=>x.classList.toggle('on',x===b));choose(B);});mlist.appendChild(b);});
+BR.forEach(B=>{const b=document.createElement('button');b.type='button';b.innerHTML=`<b>${B.nm}</b><span>${B.pl}</span>`;b.dataset.k=B.k;b.style.setProperty('--i',BR.indexOf(B));
+ b.addEventListener('click',()=>{if(busy||p<.86||!S.ok)return;$('button',mlist).forEach(x=>x.classList.toggle('on',x===b));choose(B);});mlist.appendChild(b);});
 /* ---------- top bar ---------- */
 const tb=document.querySelector('#top b'), ts=document.querySelector('#top span');
 ScrollTrigger.create({trigger:gate,start:'top top',end:'bottom 40%',onToggle:s=>{tb.textContent=s.isActive?'Родословная':'← к карте · Лейбовичи';ts.textContent=s.isActive?'Прототип · вход':'Прототип · история ветви';}});

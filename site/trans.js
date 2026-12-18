@@ -69,7 +69,7 @@ addEventListener('touchmove',block,{capture:true,passive:false});
 addEventListener('keydown',function(e){if(auto&&/Arrow|Page|Space|Home|End/.test(e.code)){e.preventDefault();e.stopImmediatePropagation();}},true);
 addEventListener('scroll',function(){var p=prog();
   if(!auto&&lastP<=.45&&p>.45&&p<.9&&!memo.classList.contains('on')){
-    window.__swStop&&window.__swStop();var end=g.offsetTop+g.offsetHeight-innerHeight-4,o={y:scrollY},d=Math.max(1.6,Math.min(3.2,(end-scrollY)/innerHeight*.9));
-    auto=gsap.to(o,{y:end,duration:d,ease:'power2.inOut',onUpdate:function(){scrollTo(0,o.y);},onComplete:function(){auto=null;lastP=1;}});}
+    window.__swStop&&window.__swStop();var end=g.offsetTop+g.offsetHeight-innerHeight-4,o={y:scrollY},d=Math.max(3.8,Math.min(5.2,(end-scrollY)/innerHeight*1.5));
+    auto=gsap.to(o,{y:end,duration:d,ease:'power1.inOut',onUpdate:function(){scrollTo(0,o.y);},onComplete:function(){lastP=1;setTimeout(function(){auto=null;lastP=1;},2700);}});}
   if(!auto)lastP=p;},{passive:true});
 })();

@@ -89,23 +89,29 @@ st(1112,462,104,64,'wash',null,.3);
 {const b=-10*Math.PI/180,cb=Math.cos(b),sb=Math.sin(b);S_.forEach(o=>o.z=(o.x-800)*sb+(o.y-500)*cb);S_.sort((a,b)=>a.z-b.z);}
 
 const PL=[
- {x:628,y:590,h:190,nm:'Енисейск',sub:'дом купца Иосифа Шмулевича',to:'yen',f:'город на Енисее',d:[['1619','основан как острог на левом берегу Енисея'],['XIX век','столица сибирской золотой лихорадки'],['1880','в списке енисейских купцов — Иосиф Шмулевич Лейбович, до того канский купец']]},
- {x:1010,y:405,h:170,nm:'Прииски',sub:'золото, с 1873 года',to:'gold',f:'енисейская тайга, река Мамон',d:[['1873','семья берёт прииски на реке Мамон'],['прииски','Надеждо-Любовинский, Софие-Исаевский, Отцовский'],['1895','на прииске рождается Исай'],['1898','отводы уходят в казну']]},
- {x:700,y:905,h:150,nm:'Красноярск',sub:'вверх по Енисею',to:'ms',f:'губернский город',d:[['1628','основан как острог Красный Яр'],['1890-е','Миней снимается в фотографии Аксельрода'],['до 1990','здесь живёт младшая дочь, Зинаида']]},
- {x:125,y:882,h:150,nm:'Томск',sub:'университет, 1915',to:'tomsk',f:'университетский город',d:[['1604','основан как острог на Томи'],['1888','открыт первый университет Сибири'],['1915','Исай Лейбович поступает в университет']]}];
+ {x:628,y:590,h:190,nm:'Енисейск',sub:'дом купца Иосифа Шмулевича',to:'yen',img:'img/yen.webp',cap:'Енисейск. Набережная, открытка начала XX века',f:'город на Енисее',d:[['1619','основан как острог на левом берегу Енисея'],['XIX век','столица сибирской золотой лихорадки'],['1880','в списке енисейских купцов — Иосиф Шмулевич Лейбович, до того канский купец']]},
+ {x:1010,y:405,h:170,nm:'Прииски',sub:'золото, с 1873 года',to:'gold',img:'img/priisk.webp',cap:'Таёжный прииск, снимок из архива',f:'енисейская тайга, река Мамон',d:[['1873','семья берёт прииски на реке Мамон'],['прииски','Надеждо-Любовинский, Софие-Исаевский, Отцовский'],['1895','на прииске рождается Исай'],['1898','отводы уходят в казну']]},
+ {x:700,y:905,h:150,nm:'Красноярск',sub:'вверх по Енисею',to:'ms',img:'img/minei.webp',cap:'Миней, 28 марта 1890 года, ателье Аксельрода, Красноярск',f:'губернский город',d:[['1628','основан как острог Красный Яр'],['1890-е','Миней снимается в фотографии Аксельрода'],['до 1990','здесь живёт младшая дочь, Зинаида']]},
+ {x:125,y:882,h:150,nm:'Томск',sub:'университет, 1915',to:'tomsk',img:'img/zina_basya_marusya.webp',cap:'Зина, Бася и Маруся, Томск',f:'университетский город',d:[['1604','основан как острог на Томи'],['1888','открыт первый университет Сибири'],['1915','Исай Лейбович поступает в университет']]}];
 const pins=document.getElementById('ypins');
 pins.innerHTML=PL.map((p,i)=>`<div class="yp${i?'':' pul'}"><button type="button" data-to="${p.to}" style="--h:${Math.round(p.h*.5)}px"><b>${p.nm}</b><small>${p.sub}</small></button><i style="height:${Math.round(p.h*.5)}px"></i></div>`).join('');
 const yps=[...pins.children];
 const card=document.getElementById('ycard');let ct;
-function openCard(i){clearTimeout(ct);const p=PL[i];card.innerHTML=`<h3>${p.nm}</h3><p class="f">${p.f}</p><dl>${p.d.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl><button type="button" data-to="${p.to}">${i?'Перейти к этой части':'Начать историю'}</button>`;card.classList.add('on');card.__i=i;}
-function closeCard(){ct=setTimeout(()=>card.classList.remove('on'),350);}
-yps.forEach((el,i)=>{const b=el.firstChild;b.addEventListener('pointerenter',()=>{if(HOVER)openCard(i);});b.addEventListener('focus',()=>openCard(i));b.addEventListener('pointerleave',()=>{if(HOVER)closeCard();});});
+/* the card: a small view of the place and who lived there; only Yeniseisk leads into the story */
+let pinned=false;
+function openCard(i,pin){clearTimeout(ct);const p=PL[i];if(pin)pinned=true;
+ card.innerHTML=`<figure class="yv"><img src="${p.img}" alt="" loading="lazy" decoding="async"><figcaption>${p.cap}</figcaption></figure><h3>${p.nm}</h3><p class="f">${p.f}</p><dl>${p.d.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>${i===0?'<button type="button" data-to="yen">Начать историю</button>':''}<button type="button" class="yx" aria-label="Закрыть">×</button>`;
+ card.classList.add('on');card.__i=i;yps.forEach((el,k)=>el.classList.toggle('sel',k===i));}
+function hideCard(){pinned=false;card.classList.remove('on');yps.forEach(el=>el.classList.remove('sel'));}
+function closeCard(){if(pinned)return;ct=setTimeout(hideCard,350);}
+yps.forEach((el,i)=>{const b=el.firstChild;b.addEventListener('pointerenter',()=>{if(HOVER&&!pinned)openCard(i);});b.addEventListener('pointerleave',()=>{if(HOVER)closeCard();});});
 card.addEventListener('pointerenter',()=>clearTimeout(ct));card.addEventListener('pointerleave',()=>{if(HOVER)closeCard();});
-card.addEventListener('click',e=>{const b=e.target.closest('button[data-to]');if(b)dissolve(b.dataset.to,card.__i);});
-/* mouse: a click goes straight in; touch: the first tap opens the card, the second goes in */
-let was=-1;pins.addEventListener('pointerdown',e=>{const b=e.target.closest('button[data-to]');was=b&&card.classList.contains('on')?card.__i:-1;});
+card.addEventListener('click',e=>{if(e.target.closest('.yx')){hideCard();return;}const b=e.target.closest('button[data-to]');if(b)dissolve('yen',0);});
+/* a click on a place opens its card and keeps it; nothing jumps anywhere */
 pins.addEventListener('click',e=>{const b=e.target.closest('button[data-to]');if(!b)return;const i=yps.indexOf(b.parentNode);
- if(HOVER||was===i)dissolve(b.dataset.to,i);else openCard(i);was=-1;});
+ if(pinned&&card.__i===i&&card.classList.contains('on'))hideCard();else openCard(i,true);});
+document.addEventListener('click',e=>{if(pinned&&!e.target.closest('#ycard,#ypins'))hideCard();});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&card.classList.contains('on'))hideCard();});
 
 /* ----- the camera: the same numbers the old 3d plane used ----- */
 let W=1,H=1,s=1,p=RM?1:0,mx=0,tx=0,my=0,ty=0,target=0;
@@ -228,6 +234,13 @@ function dissolve(to,i){if(busy)return;const t=document.getElementById(to==='yen
   gsap.timeline({onComplete:()=>{gsap.set(stage,{clearProps:'all'});busy=false;need=true;}})
    .to(stage,{scale:RM?1:1.35,duration:1.6,ease:'power2.in'},0).to(stage,{opacity:0,duration:1.25,ease:'power1.inOut'},.3);});}
 window.__yGo=dissolve;
+const atMap=()=>{if(busy||document.body.classList.contains('locked')||!vis)return false;const r=sec.getBoundingClientRect();return r.top>-H*.2&&r.top<H*.2;};
+const block=e=>{e.preventDefault();e.stopImmediatePropagation();};
+addEventListener('wheel',e=>{if(busy){block(e);return;}if(e.deltaY>4&&atMap()&&!(e.target.closest&&e.target.closest('#ycard'))){block(e);dissolve('yen',0);}},{capture:true,passive:false});
+let ty0=null;addEventListener('touchstart',e=>{ty0=e.touches[0].clientY;},{capture:true,passive:true});
+addEventListener('touchmove',e=>{if(busy){block(e);return;}if(ty0==null)return;const dy=ty0-e.touches[0].clientY;
+ if(dy>14&&atMap()&&!(e.target.closest&&e.target.closest('#ycard'))){block(e);ty0=null;dissolve('yen',0);}},{capture:true,passive:false});
+addEventListener('keydown',e=>{if((e.key==='ArrowDown'||e.key==='PageDown'||e.key===' ')&&atMap()&&!(e.target.closest&&e.target.closest('input,textarea,button,[contenteditable]'))){e.preventDefault();dissolve('yen',0);}});
 
 /* ----- the loop: runs only while the map is on screen ----- */
 let need=true,last=performance.now(),key='',drawn=0;

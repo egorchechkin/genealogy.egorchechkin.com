@@ -98,6 +98,9 @@ gsap.to('#bar',{scaleX:1,ease:'none',scrollTrigger:{trigger:story,start:'top top
   for(let i=0;i<N;i++){const e=document.createElementNS('http://www.w3.org/2000/svg','path');
     e.setAttribute('fill','none');e.setAttribute('stroke','#E9B464');e.setAttribute('stroke-width','1');e.setAttribute('opacity',.55);e.setAttribute('vector-effect','non-scaling-stroke');svg.appendChild(e);paths.push(e);}
   const sec=document.getElementById('voice');
+  const NB=document.createElement('div');NB.className='vnotes';NB.setAttribute('aria-hidden','true');svg.after(NB);
+  const NT=[[1,1,120],[2,0,205],[0,1,290],[3,0,372],[1,0,452],[2,1,540],[4,0,622],[2,0,700],[1,1,784],[3,1,866]].map(([i,h,x],k)=>{const e=document.createElement('i');e.style.animationDelay=(-k*.41).toFixed(2)+'s';NB.appendChild(e);return {e,i,h,x};});
+  let nw=0,nh=0;const nfit=()=>{nw=NB.clientWidth;nh=NB.clientHeight;};new ResizeObserver(nfit).observe(NB);
   ScrollTrigger.create({trigger:sec,start:'top bottom',end:'bottom top',scrub:true,
     onUpdate:s=>{const p=s.progress; amp.v = p<.5 ? Math.sin(Math.min(1,p/.4)*Math.PI/2) : Math.max(0,1-(p-.5)/.18);}});
   let on=false; new IntersectionObserver(e=>on=e[0].isIntersecting).observe(sec);
@@ -105,7 +108,8 @@ gsap.to('#bar',{scaleX:1,ease:'none',scrollTrigger:{trigger:story,start:'top top
     if(on){ for(let i=0;i<N;i++){ let d=''; const y0=H/2+(i-2)*22;
       for(let x=0;x<=W;x+=20){ const env=Math.sin(Math.PI*x/W);
         const y=y0+amp.v*env*(Math.sin(x*.012+t*.0016+i*.5)*34+Math.sin(x*.031-t*.0023+i)*14);
-        d+=(x?'L':'M')+x+' '+y.toFixed(1);} paths[i].setAttribute('d',d);} }
+        d+=(x?'L':'M')+x+' '+y.toFixed(1);} paths[i].setAttribute('d',d);}
+      if(!nw)nfit(); NT.forEach(n=>{const x=n.x, env=Math.sin(Math.PI*x/W), y=H/2+(n.i-2)*22-n.h*11+amp.v*env*(Math.sin(x*.012+t*.0016+n.i*.5)*34+Math.sin(x*.031-t*.0023+n.i)*14);n.e.style.transform=`translate(${(x/W*nw).toFixed(1)}px,${(y/H*nh).toFixed(1)}px)`;}); }
     requestAnimationFrame(draw);
   }
   requestAnimationFrame(draw);

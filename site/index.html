@@ -554,7 +554,37 @@ html.hudon #top span{opacity:0;transition:opacity .4s}
 .yp.pul button::after{content:'';position:absolute;inset:-7px;border-radius:17px;border:1px solid rgba(var(--gold-rgb),.85);opacity:0;animation:yPul 2.6s ease-out infinite;pointer-events:none}
 @keyframes yPul{0%{opacity:.9;transform:scale(.97)}100%{opacity:0;transform:scale(1.2)}}
 @media (prefers-reduced-motion:reduce){.yp.pul button::after{animation:none}}
+#ycard .yv{margin:-8px -10px 14px;position:relative}
+#ycard .yv img{display:block;width:100%;height:150px;object-fit:cover;border-radius:10px;filter:sepia(.25) contrast(1.04)}
+#ycard .yv figcaption{margin-top:6px;font:500 11px/1.4 var(--text);color:var(--mute);letter-spacing:.02em}
+#ycard .yx{position:absolute;right:10px;top:8px;width:34px;min-height:34px!important;height:34px;padding:0!important;border-radius:50%!important;background:rgba(var(--ink-rgb),.75)!important;color:var(--bone)!important;font:300 22px/1 var(--text)!important;z-index:2}
+#ycard{max-height:calc(100svh - 120px);overflow:auto}
+.yp.sel button{background:var(--gold);color:var(--panel);border-color:var(--gold2)}
+@media (max-width:760px){#ycard .yv img{height:120px}}
 
+/* ---- empire map: family names stand out from the paper ---- */
+#map .br .nm{fill:#241a10;stroke:var(--mpaper);stroke-width:6px;stroke-linejoin:round;paint-order:stroke}
+#map .br .pl{fill:#3b2e1d;stroke:var(--mpaper);stroke-width:3.5px;stroke-linejoin:round;paint-order:stroke;font-weight:600}
+#map .br .dot{r:6.5}
+/* ---- empire map: the families pop in one after another ---- */
+#map.ready .br{animation:brPop .8s cubic-bezier(.34,1.56,.64,1) calc(.35s + var(--i,0)*.38s) backwards}
+@keyframes brPop{0%{opacity:0;transform:scale(.25)}100%{opacity:1;transform:scale(1)}}
+#map .br .rp{fill:none;stroke:var(--mred);stroke-width:1.6;opacity:0;pointer-events:none;transform-box:fill-box;transform-origin:center}
+#map.ready .br .rp{animation:brRip 1.4s cubic-bezier(.2,.7,.3,1) calc(.42s + var(--i,0)*.38s)}
+@keyframes brRip{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(8)}}
+#mlist.ready button{animation:brPopB .7s cubic-bezier(.34,1.56,.64,1) calc(.35s + var(--i,0)*.38s) backwards}
+@keyframes brPopB{0%{opacity:0;transform:scale(.6) translateY(10px)}100%{opacity:1;transform:none}}
+/* ---- the hint plate carries the explanation of the family under the pointer ---- */
+#pick{width:min(92vw,620px)!important;box-sizing:border-box;transition:opacity .8s,box-shadow .4s}
+#pick #pickb{max-height:0;opacity:0;margin-top:0;text-transform:none;letter-spacing:.02em;line-height:1.45;font-size:14px;color:rgba(var(--bone-rgb),.82);transition:max-height .45s,opacity .35s,margin-top .45s}
+#pick.has #pickb{max-height:10em;opacity:1;margin-top:10px}
+#pick #pickb b{display:block;margin-bottom:2px}
+#pick #pickb em{display:block;margin-top:5px;font:500 10.5px var(--text);font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:var(--gold2)}
+#pick.tap{animation:pkTap .6s ease-out}
+@keyframes pkTap{0%{box-shadow:0 0 0 0 rgba(var(--gold-rgb),.7),0 10px 40px rgba(var(--ink-rgb),.45)}100%{box-shadow:0 0 0 18px rgba(var(--gold-rgb),0),0 10px 40px rgba(var(--ink-rgb),.45)}}
+#soon{display:none!important}
+@media (max-width:760px){#pick{top:78px!important;padding:11px 16px 12px!important}#pick #pickb{font-size:12.5px}#pick #pickb b{font-size:17px}#pick #pickb em{font-size:9.5px;margin-top:2px}#pick #pickb .md{display:none}#pick{z-index:7}}
+@media (prefers-reduced-motion:reduce){#map.ready .br,#map.ready .br .rp,#mlist.ready button{animation:none}}
 /* ---- entry: the signature under the quote ---- */
 #quote .qbox{display:flex;flex-direction:column;align-items:center;max-width:100%}
 #quote cite{align-self:flex-end;margin-top:26px;padding-right:.3em;font:italic 300 clamp(17px,1.45vw,23px) 'Praho Pro','Spectral',Georgia,serif!important;letter-spacing:.01em!important;text-transform:none!important;color:var(--gold2)!important}
@@ -576,7 +606,28 @@ html.hudon #top span{opacity:0;transition:opacity .4s}
 #space .flc i{display:block;margin-top:10px;font:500 11.5px var(--text);letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:var(--gold)}
 @media (prefers-reduced-motion:reduce){#space figure.fl.pop{animation:none}}
 @media (max-width:760px){#space .flc{left:-40%;right:-40%;padding:10px 12px 11px}#space .flc b{font-size:17px}#space .flc span{font-size:12.5px}}
+
+/* ---- notes on the strings ---- */
+.vnotes{position:absolute;left:0;top:30%;width:100%;height:40vh;z-index:1;pointer-events:none}
+.vnotes i{position:absolute;left:-10px;top:-10px;width:20px;height:20px;border-radius:50%;will-change:transform,opacity;
+ background:radial-gradient(circle,#fff7e2 0 16%,rgba(240,199,131,.95) 24%,rgba(233,180,100,.38) 46%,rgba(233,180,100,0) 70%);animation:vnTw 3.4s ease-in-out infinite}
+@keyframes vnTw{0%,100%{opacity:.5}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.vnotes i{animation:none;opacity:.85}}
+#voice .col{position:relative;z-index:2}
+
+/* ---- language switch, first page only ---- */
+#lang{display:inline-flex;gap:2px;margin-left:16px;padding:2px;border:1px solid rgba(var(--bone-rgb),.25);border-radius:999px;vertical-align:middle;pointer-events:auto}
+#lang button{border:0;background:none;color:var(--mute);font:500 11px var(--text);letter-spacing:.14em;padding:5px 9px;border-radius:999px;cursor:pointer}
+#lang button.on{background:rgba(var(--gold-rgb),.9);color:var(--ink)}
+body:not(.locked) #lang{display:none}
+#langnote{position:fixed;left:50%;top:64px;z-index:40;transform:translate(-50%,-8px);margin:0;max-width:min(520px,90vw);padding:10px 16px;border-radius:12px;background:rgba(var(--ink-rgb),.92);border:1px solid rgba(var(--gold-rgb),.5);color:var(--bone);font:500 13px/1.45 var(--text);text-align:center;opacity:0;pointer-events:none;transition:opacity .4s,transform .4s}
+#langnote.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:760px){#lang{margin-left:8px}#lang button{padding:4px 7px}}
 </style>
+<script>(function(){var A=['ru'],S=null;try{S=localStorage.getItem('lang');}catch(e){}
+var L=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'ru']).map(function(x){return String(x||'').slice(0,2).toLowerCase();});
+var w=S||(L.some(function(x){return /^(ru|uk|be|kk)$/.test(x);})?'ru':(L[0]||'en'));
+window.__langs=A;window.__langWant=w;window.__lang=A.indexOf(w)>=0?w:'ru';document.documentElement.lang=window.__lang;})();</script>
 <link rel="preload" href="fonts/tsars-a-light.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/tsars-a-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ttcommons-medium.woff2" as="font" type="font/woff2" crossorigin>
@@ -595,7 +646,7 @@ window.__boot=new Promise(function(res){var t0=Date.now(),fin=false;
 </script>
 
 <div id="bar"></div>
-<div id="top"><button id="restart" type="button">↺ Начало</button><b>Родословная</b><span>Прототип · вход</span></div>
+<div id="top"><button id="restart" type="button">↺ Начало</button><b>Родословная</b><span>Прототип · вход</span><span id="lang" role="group" aria-label="Язык"><button type="button" data-l="ru">RU</button><button type="button" data-l="en">EN</button></span></div><p id="langnote" role="status" aria-live="polite"></p>
 <div id="fonts"><span>Шрифт</span><button type="button" data-f="4">Сахаров</button><button type="button" data-f="1">Noto Serif</button><button type="button" data-f="2">Spectral</button><button type="button" data-f="3">Inter Tight</button></div>
 <button id="snd" type="button" aria-pressed="false"><i></i><i></i><i></i><i></i><span>Включить звук</span></button>
 <canvas id="dust"></canvas>
@@ -664,7 +715,7 @@ window.__boot=new Promise(function(res){var t0=Date.now(),fin=false;
 <div id="lb" role="dialog" aria-label="Документ"><img alt=""><p></p><button type="button" aria-label="Закрыть">×</button></div>
 <section id="ymap" aria-label="Карта мест Лейбовичей">
  <div class="stage">
-  <div class="yhead"><p class="kick">Лейбовичи · история начинается в 1862 году</p><h2 class="serif">Енисейск и <em>золотая тайга</em></h2><p class="ysub">Наведите на место, чтобы узнать о нём. Нажмите на Енисейск: с него начинается история.</p></div>
+  <div class="yhead"><p class="kick">Лейбовичи · история начинается в 1862 году</p><h2 class="serif">Енисейск и <em>золотая тайга</em></h2><p class="ysub">Нажмите на место, чтобы узнать, кто там жил. История начинается в Енисейске.</p></div>
   <div id="yplane"></div>
   <div id="ypins"></div>
   <div id="ycard" role="dialog" aria-live="polite"></div>
@@ -836,5 +887,12 @@ window.__boot=new Promise(function(res){var t0=Date.now(),fin=false;
 <script src="theme.js"></script>
 <script src="kino2.js"></script>
 <script src="trans.js"></script>
+<script>(function(){var box=document.getElementById('lang'),note=document.getElementById('langnote');if(!box)return;
+var T={en:'The English version is on its way. For now the story is told in Russian.'},t;
+function mark(){[].forEach.call(box.children,function(b){b.classList.toggle('on',b.dataset.l===(window.__langWant||window.__lang));});}
+function say(l){if(!T[l])return;note.textContent=T[l];note.classList.add('on');clearTimeout(t);t=setTimeout(function(){note.classList.remove('on');},5200);}
+box.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var l=b.dataset.l;try{localStorage.setItem('lang',l);}catch(x){}
+ window.__langWant=l;mark();if(window.__langs.indexOf(l)<0)say(l);else if(l!==window.__lang)location.reload();});
+mark();if(window.__langs.indexOf(window.__langWant)<0)setTimeout(function(){say(window.__langWant==='en'?'en':'en');},2600);})();</script>
 </body>
 </html>
