@@ -120,7 +120,7 @@ function clear(){last=null;sel=null;S.flown=false;fly.setAttribute('d','');star.
 function render(){
  p+=(Pg-p)*(RM?1:.07); mx+=(tx-mx)*.03; my+=(ty-my)*.03;
  const ready=p>.86;
- if(gate.getBoundingClientRect().bottom>-50){
+ if(document.body.classList.contains('locked')&&gate.getBoundingClientRect().bottom>-50){
   const m=cl((p-.5)/.34), e=1-Math.pow(1-m,3), k=1-e, pe=m*m*(3-2*m);
   if(QG.v>.02)QG.c0=QG.c0==null?Math.max(.05,p):Math.min(QG.c0,Math.max(.05,p)); const c0=QG.c0==null?.05:QG.c0;const cam=-700+cl((p-c0)/Math.max(.18,.67-c0))*9650, so=QG.v*cl((p-.03)/.05)*(1-cl((m-.3)/.55)); window.__cam=cam;if(window.__flOn&&Math.abs(cam-window.__flOn.c)>320)window.__flClose();
   if(!QG.done&&p>.06) quoteOut(); if(!QG.fin&&p>.2) finishIntro();
@@ -202,7 +202,7 @@ BR.forEach(B=>{const b=document.createElement('button');b.type='button';b.innerH
 /* ---------- top bar ---------- */
 const tb=document.querySelector('#top b'), ts=document.querySelector('#top span');
 ScrollTrigger.create({trigger:gate,start:'top top',end:'bottom 40%',onToggle:s=>{tb.textContent=s.isActive?'Родословная':'← к карте · Лейбовичи';ts.textContent=s.isActive?'Прототип · вход':'Прототип · история ветви';}});
-tb.addEventListener('click',()=>{const go=()=>{SW.on=false;scrollTo(0,gateEnd()-4);Pg=1;p=1;ScrollTrigger.update();};if(window.__memo&&!RM){window.__memo.cover({clouds:false}).then(()=>{go();window.__memo.ready([],650).then(()=>window.__memo.uncover({clouds:false}));});}else go();});
+tb.addEventListener('click',()=>{const go=()=>{document.body.classList.add('locked');ScrollTrigger.refresh();SW.on=false;scrollTo(0,gateEnd()-4);Pg=1;p=1;ScrollTrigger.update();};if(window.__memo&&!RM){window.__memo.cover({clouds:false}).then(()=>{go();window.__memo.ready([],650).then(()=>window.__memo.uncover({clouds:false}));});}else go();});
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{fitMap();fitTrail();},150);});
 window.__gate={choose:k=>choose(BR.find(b=>b.k===k))};
 })();
